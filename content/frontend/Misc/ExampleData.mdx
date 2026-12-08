@@ -1,0 +1,16 @@
+---
+title: ExampleData
+description: Load example data and understand the local fallback when the cache is empty and the internet is unavailable.
+---
+
+`ExampleData[{type, name}]` loads a named example dataset. For example:
+
+```wolfram
+ExampleData[{"TestImage", "Lena"}]
+```
+
+## Offline fallback
+
+Since WLJS Notebook 3.3.0, `ExampleData` falls back to local example data when its cache is empty and the internet connection is unavailable. This fallback uses the data available locally; it does not imply that every online dataset is available offline.
+
+[`WordData`](../String-Processing/WordData#offline-fallback) also falls back to local word lists under these conditions. See [installation and connectivity](../setup#install-in-two-steps) for general offline usage.

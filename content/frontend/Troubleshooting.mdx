@@ -17,9 +17,9 @@ Wolfram Engine versions **14.1–15.0** are well tested with WLJS Notebook. Inst
 
 ### Does WLJS support Symja or Woxi as alternative backends?
 
-WLJS has experimental support for the [Symja](https://github.com/axkr/symja_android_library) and [Woxi](https://github.com/ad-si/Woxi) backends. Neither integration is well tested. With WLJS 3.1.0, Symja tends to be more stable with WLJS, but it still lacks many features provided by Wolfram Engine and `wolframscript`.
+WLJS Notebook 3.3.0 improves Symja (Symjascript/Matheclipse) support, including most `Plot*` and `Image*` functions, symbolic and numeric computation, and `Manipulate`, `Animate`, and `Refresh`. For this release, build `symjascript` from source; full Wolfram Engine compatibility is not implied. Woxi remains experimental.
 
-See the WLJS 3.1.3 release notes for more background on the [Symja](../releases/3.1.3#experimental-symja-backend-support) and [Woxi](../releases/3.1.3#experiments-with-woxi) experiments.
+See [alternative backend installation](./setup#alternative-backends) for source and release links.
 
 ### Why does the launcher show `exit code -1`?
 
@@ -49,6 +49,8 @@ The desktop application's installation location is controlled by the platform in
 ### Do I need internet or a permanent connection for WLJS?
 
 No. WLJS itself works offline. Wolfram Engine may require internet access for initial activation, periodic license validation, or account-related operations. See [installation and connectivity](./setup#install-in-two-steps).
+
+Since WLJS Notebook 3.3.0, [`ExampleData`](./Misc/ExampleData#offline-fallback) and [`WordData`](./String-Processing/WordData#offline-fallback) fall back to local example data and word lists when the cache is empty and the internet is unavailable. This does not make every online dataset or word property available offline.
 
 ### How do I use WLJS with SSH?
 
@@ -81,6 +83,10 @@ Use the **Evaluate all** action from the notebook menu. <kbd>Alt-I</kbd> or <kbd
 
 To make a cell run when the notebook starts, open the cell-group menu and choose **Make initialization cell**. See [cell group properties](./Overview#cell-group-properties).
 
+### How do I recover a deleted cell or accidentally cleared input?
+
+Open **Trashed cells** in the notebook menu. Since WLJS Notebook 3.3.0, it also saves input cleared by selecting all text and pressing Backspace, before the empty cell is deleted. See [recovering deleted or cleared cells](./Overview#recover-deleted-or-cleared-cells).
+
 ### Can WLJS open Mathematica `.nb` files, including on Linux?
 
 *start `.nb` in Linux.*
@@ -107,7 +113,7 @@ WLJS documentation describes the WLJS implementation; it is written for this pro
 
 *MMA vs WLJS.*
 
-WLJS uses a Wolfram Kernel. It works with Wolfram Engine, which is also distributed separately as a free developer product, or with a kernel installed by Mathematica. Evaluate `$Version` to check the kernel version in use. See [installation](./setup).
+The standard WLJS installation uses a Wolfram Kernel. It works with Wolfram Engine, which is also distributed separately as a free developer product, or with a kernel installed by Mathematica. Evaluate `$Version` to check the kernel version in use. See [installation](./setup) and [alternative backends](./setup#alternative-backends).
 
 ### What is a `.wln` file?
 
@@ -136,6 +142,20 @@ WLJS keeps the previous output. Use `%` or `Out[]` to retrieve the latest result
 ### How does autocomplete work for my symbols and package definitions?
 
 Built-in symbols appear first, and symbols you define are added to completion. To rescan definitions after `Get` or `Needs`, enable **Rescan on Get or Needs** in the editor settings. It is disabled by default to reduce startup time.
+
+Since WLJS Notebook 3.3.0, frontend symbols defined in `.js` or `.mjs` cells also appear automatically. See [frontend symbol autocomplete](./Cell-types/Javascript#frontend-symbol-autocomplete) for an example and [package autocomplete](./Cell-types/Wolfram-Language#autocomplete-for-loaded-packages) for the rescanning setting.
+
+### Why do Promise callbacks stop working after upgrading to 3.3.0?
+
+Promise event names now use the strings `"Resolve"` and `"Reject"` instead of symbols. Update older `EventFire` calls and `EventHandler` rules. You can also resolve or reject a promise directly:
+
+```wolfram
+p = Promise[];
+p ~ Then ~ Print;
+p["Resolve", "Done"];
+```
+
+See [`Promise`](./Misc/Promise) for both forms and rejection handling.
 
 ### How can I use `EvaluationMonitor` or monitor a long-running evaluation?
 

@@ -163,10 +163,10 @@ In this example we demonstrate __branching__, __assignments__ and compound expre
 
 To simulate async events here we use buttons
 
-<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Button["p1", EventFire[p1, Resolve, True]]
-	Button["p2A", EventFire[p2, Resolve, 1]]
-	Button["p2B", EventFire[p2, Resolve, 5]]
-	Button["p3", EventFire[p3, Resolve, 10]]`}</wljs-editor></WLJSWrapper>
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Button["p1", EventFire[p1, "Resolve", True]]
+	Button["p2A", EventFire[p2, "Resolve", 1]]
+	Button["p2B", EventFire[p2, "Resolve", 5]]
+	Button["p3", EventFire[p3, "Resolve", 10]]`}</wljs-editor></WLJSWrapper>
 
 Writting this in a traditional way would lead straight to the callback hell.
 <wljs-html encoded="true">{`%3Cbr%20%2F%3E`}</wljs-html><wljs-html encoded="true">{`%3Cbr%20%2F%3E`}</wljs-html>

@@ -1,0 +1,36 @@
+---
+title: Snooze
+description: Yield to the Wolfram Language event loop with a promise that can be used with Then or Await.
+---
+
+```wolfram
+Snooze[]
+```
+
+Returns a [Promise](./Promise) whose resolution is queued at the end of the Wolfram Language event loop. Available since WLJS Notebook 3.3.0, it lets pending events run before an asynchronous computation continues. The delay depends on how busy the event loop is.
+
+## Schedule a callback
+
+Use `Then` to continue when the queued promise resolves:
+
+```wolfram
+Snooze[] ~ Then ~ Function[Null, Print["Continuing"]];
+```
+
+[`SessionSubmit[expr]`](../Parallel-Computing/SessionSubmit) queues an expression directly. `Snooze[]` provides a promise for the same event-loop scheduling pattern.
+
+## Yield between iterations
+
+Inside an `AsyncFunction`, use `Snooze[] // Await` to yield before continuing. The body of [`TableAsync`](./Async#tableasync) also supports `Await`:
+
+```wolfram
+TableAsync[
+  Snooze[] // Await;
+  i^2,
+  {i, 10}
+] // WaitAll
+```
+
+Here `WaitAll` collects the results from a normal input cell. Use `Then` in an event handler, or `Await` inside an `AsyncFunction`, instead of blocking with `WaitAll`.
+
+For a timed pause, use [`PauseAsync`](./Async#pauseasync). See [asynchronous programming](../Advanced/Asynchronous-programming#microtasks) for more about the event loop.

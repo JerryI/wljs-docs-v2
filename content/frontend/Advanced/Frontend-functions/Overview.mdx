@@ -30,6 +30,8 @@ core.totalSum = async (args, env) => {
 }
 `}</wljs-editor></WLJSWrapper>
 
+Since WLJS Notebook 3.3.0, symbols defined on `core` in `.js` or `.mjs` cells are automatically added to Wolfram Language autocomplete. They also receive a `::usage` message in the kernel; see [frontend symbol autocomplete](../../Cell-types/Javascript#frontend-symbol-autocomplete).
+
 To evaluate it directly from the Wolfram Kernel and get the result back, use [FrontFetch](./../../Frontend-IO/FrontFetch):
 
 ```wolfram

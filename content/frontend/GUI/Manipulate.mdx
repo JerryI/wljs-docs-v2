@@ -286,6 +286,10 @@ The following are the useful JIT targets implemented by the current diff rules:
 | `LineLegend`, `PointLegend`, and `SwatchLegend` | Label lists can change while the style list, entry count, and remaining arguments stay fixed |
 | `TextView`, `HTMLView`, `TeXView`, and `EditorView` | The first payload can change while the remaining arguments stay fixed |
 
+#### Geometric transformations in 2D
+
+Since WLJS Notebook 3.3.0, the JIT also supports the improved 2D `GeometricTransformation` implementation. For example, vary `RotationTransform[n Degree]` around an unchanged arrow or rectangle. See [2D transformation examples](../Graphics/GeometricTransformation#manipulate-updates).
+
 #### Polygons in 2D and 3D
 
 This distinction is important. A changing 2D polygon can remain a direct primitive:

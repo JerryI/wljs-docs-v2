@@ -1,0 +1,248 @@
+---
+title:  Release Notes *3.3.0*
+date: 2026-12-09
+---
+
+{/* add this script to the body  */}
+{/* https://cdn.jsdelivr.net/gh/WLJSTeam/web-components@latest/src/common/app.js */}
+<wljs-store kernel="./attachments/kernel-7567530491101262918.txt" json="./attachments/c634f118-c56f-4a44-a07c-f7bfad0c8b71.txt"></wljs-store>
+
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs';
+
+<Tabs items={['Windows', 'Mac','GNU/Linux', 'Docker', 'Homebrew']}>
+  <Tab value="Mac">
+    - [Apple Silicon](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-arm64-macos.dmg)
+    - [Intel](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-x64-macos.dmg)
+  </Tab>
+  <Tab value="Windows">
+    - [x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-x64-win.exe)
+  </Tab>
+  <Tab value="GNU/Linux">
+    - [DEB x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-amd64-gnulinux.deb)
+    - [DEB ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-arm64-gnulinux.deb)
+    - [AppImage x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-x86_64-gnulinux.AppImage)
+    - [AppImage ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-arm64-gnulinux.AppImage)
+    - [RPM x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-x86_64-gnulinux.rpm)
+  </Tab>
+  <Tab value="Docker">
+
+```bash
+docker run -it \
+  -v ~/wljs:"/home/wljs/WLJS Notebooks" \
+  -v ~/wljs/Licensing:/home/wljs/.WolframEngine/Licensing \
+  -v ~/wljs/tmp:/tmp \
+  -p 8000:3000 \
+  --name wljs \
+  ghcr.io/wljsteam/wljs-notebook:3.3.0
+```
+
+  </Tab>
+  <Tab value="Homebrew">
+  
+```bash  
+brew install --cask wljs-notebook
+```
+
+  </Tab>
+</Tabs>
+
+## Smarter cell removal
+We made it easier to recover a deleted input cell. As you know, there's a *Trashed cells* menu item.
+
+
+![](attachments/Screenshot-2026-12-05-at-12.52.26%E2%80%AFAM-54e.png)
+
+
+Starting with this version, *Trashed cells* also saves a cell's contents when you clear it by selecting all its text and pressing Backspace — the usual <wljs-html encoded="true">{`%3Ckbd%20%3ECtrl%2FCmd-A%3C%2Fkbd%3E`}</wljs-html>, then <wljs-html encoded="true">{`%3Ckbd%20%3EBackspace%3C%2Fkbd%3E`}</wljs-html> twice. WLJS detects when a cell's contents are suddenly cleared, assumes you may be about to delete the cell, and saves it to *Trashed cells* ahead of time.
+
+## ⚠️ Breaking changes
+We refactored our Promise API to use plain strings instead of symbol to avoid possible context issues
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(DiffObject[1, "Lines", <|"Changes" -> {{{1, 1} -> {"promise = Promise[];"}}, {2 -> {"EventFire[promise, Resolve, 7];"}, 2 -> {"EventFire[promise, \\"Resolve\\", 7];"}}}, "View" -> {Automatic}|>])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJp6YYG5qmJafoWiSlWeqapJpb6CaZWZgAWSkmycbJ5kaGiYYAqRUWVA=="*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+This is now applied to all docs, example notebooks and other related project which utilizes promises.
+
+## Important bug fixes
+- `Sound` and `Audio` no longer produce clicking noises in longer audio fragments.
+- Lengthy presentation evaluations no longer fail with a recursion limit exception.
+- `ExampleData` and `WordData` gracefully fall back to local example data and word lists if the cache is empty and the internet connection is broken.
+
+## Improved GeometricTransformation
+We fixed many issues with `GeometricTransformation` in 2D graphics.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Graphics[{
+	  LightGray, Rectangle[{1, 1}, {2, 2}],
+	  Orange, GeometricTransformation[
+	    Rectangle[{1, 1}, {2, 2}],
+	    RotationTransform[Pi/3, {1, 1}]
+	  ],
+	  Black, PointSize[0.025], Point[{1, 1}]
+	}, ImageSize->250, Axes -> True, PlotRange -> {{0, 3}, {0, 3}}]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(FrontEndRef["F7cc1b608-a970-4551-9669-8e0b3a5ab437"])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJmycnGyaZGVjoJlqaG+iamJoa6lqamVnqWqQaJBknmiYmmRibAwCQ+RVf"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Graphics[{
+	  LightGray, Rectangle[],
+	  Blue, GeometricTransformation[
+	    Rectangle[],
+	    {{{1, 0.6}, {0, 1}}, {1.5, 0}}
+	  ]
+	}, ImageSize->250, Axes -> True, PlotRange -> {{-0.5, 3.5}, {-0.5, 1.5}}]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(Graphics[{GrayLevel[0.85], Rectangle[{0, 0}], RGBColor[0, 0, 1], GeometricTransformation[Rectangle[{0, 0}], {{{1, 0.6}, {0, 1}}, {1.5, 0}}]}, ImageSize -> 250, Axes -> True, PlotRange -> {{-0.5, 3.5}, {-0.5, 1.5}}])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KWkgRjEHkHAvSizIyEwuhoiACJ/M4hKIak6IfKVPallqTpExGLy2R8gFpSaXJOal56SmMSFrzgTSDGAijRlmTZC7k3N+Tn4RQi4TZAxEozjIntT83NSSoszkkKLEvOK0/KLcxJLM/DxSLEMRx8cDWw31z2N7bOYxYphXxAAGP+zR7AoqzUkFu88zNzE9NTizKjXzF6YCEMOxIrUYzAgpKk3FYkBATn5JENCHqficDnXGg/1QBo8Dfvkf9gDQDmXE"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Graphics[
+	  GeometricTransformation[
+	    {Orange, EdgeForm[Black], Rectangle[]},
+	    {
+	      TranslationTransform[{0, 0}],
+	      RotationTransform[Pi/4],
+	      TranslationTransform[{2, 0}] . ScalingTransform[{0.5, 1.5}]
+	    }
+	  ],
+	  Axes -> True,
+	  ImageSize->250,
+	  PlotRange -> {{-1, 3}, {-0.5, 2}}
+	]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(FrontEndRef["F309abcbd-eeda-44f6-9b89-9c12245f59dd"])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJGxtYJiYlJ6XopqamJOqamKSZ6VomWVjqWiYbGhmZmKaZWqakAACsRBaH"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+The JIT used in `Manipulate` supports it too.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Manipulate[Graphics[{
+	  Gray, Arrow[{{0, 0}, {1, 0}}],
+	  Red, GeometricTransformation[
+	    Arrow[{{0, 0}, {1, 0}}],
+	    RotationTransform[n Degree]
+	  ]
+	}, Axes -> True, ImageSize->250, PlotRange -> 1.2], 
+	{n,0,180,1}, ContinuousAction->True]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(FrontEndRef["Ff48b1546-18c6-41b4-93cd-61445cfca531"])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJp5lYJBmampjpGlokm+maGCaZ6FoaJ6fomhmamJgmpyUnmhobAgCRJxWI"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+## Autocompletion for frontend symbols
+Symbols you define in `.js` or `.mjs` cells now automatically appear in the autocomplete panel. For example:
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`.js
+	
+	core.Aboba = (args, env) => {
+	  return 'Yo';
+	}`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="js" type="Output" encoded="true" class="wljs-hide-undefined" >{`%0Acore.Aboba%20%3D%20%28args%2C%20env%29%20%3D%3E%20%7B%0A%20%20return%20%27Yo%27%3B%0A%7D`}</wljs-editor></WLJSWrapper>
+
+And now it appears in Wolfram land, too.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Aboba::usage `}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`"Frontend's defined symbol"`}</wljs-editor></WLJSWrapper>
+
+## Improved DiffObject output form
+We added a completely new Git-like output form for `Diff`.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Diff["Hoy","Hey"]
+	Diff[{Red, Green}, {Red, Green, Pink}]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(DiffObject[1, "Characters", <|"Changes" -> {{{1, 1} -> "H"}, {2 -> "o", 2 -> "e"}, {{3, 3} -> "y"}}, "View" -> {Automatic}|>])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJpyZapCalGpvpmlgkJ+qapCYm6iaamhvqmpiaGxiaJhlZGBtaAgCpohXl"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(DiffObject[1, "Elements", <|"Changes" -> {{{1, 1} -> {RGBColor[1, 0, 0], RGBColor[0, 1, 0]}}, {2 -> {}, 3 -> {RGBColor[1, 0.5, 0.5]}}}, "View" -> {Automatic}|>])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJJyVbmhiZGljopqUmG+qamJpb6loYG5vqmlsmGRiaJZukpRiZAwCTCBVp"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Diff[File["DiffTools/Assets/Samples/Text1.txt"], 
+	 File["DiffTools/Assets/Samples/Text2.txt"]]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)($18)(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJp5pZWhomJxnoGlkamOiaJCcm61qap1rqpiYbGqcZmhonm1maAQCZXhXI"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+The summary box is supported, too.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Diff["Hoy","Hey"]["SummaryBox"]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`DiffObject[(*VB[*) 1, "Characters", <|"Changes" -> {{{1, 1} -> "H"}, {2 -> "o", 2 -> "e"}, {{3, 3} -> "y"}}, "View" -> {"SummaryBox"}|> (*,*)(*"1:eJzNjjuPwjAQhMPreBbXIVFBQQ+UdDwFEgIpAWoM3kAkxz6tHd3l37NOQAfdATqJZrQzs15/rb1y/ZzjOLpBMlQ/U4XhboDI5BG4F4Uhw5hiP2N38iQzJXgyLJUEP3+NF4E2v0uJy1pXvzl7OTc3EG4D+PY+qFvHX9BvprsVkgkPjEJb33+ZujLJxl2M4aA4eJ/k2r3e6MSQHQygJpNesq/cSIBXsgMwvpIiTtI1RvAoZ426udSAJlBSP0tro85/4FWpG4OA96QrXkBeIuv+hUwXaJgyoeEMJSOrYQ=="*)(*]VB*)]`}</wljs-editor></WLJSWrapper>
+
+## Improved API for Promise
+We added a shortcut on `Promise` objects themselves for resolving or rejecting them. Instead of:
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`p = Promise[];
+	p~Then~Print;
+	
+	EventFire[p, "Resolve", "Hey"];`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="print" type="Output"  >{`"Hey"`}</wljs-editor></WLJSWrapper>
+
+You can simply write:
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`p = Promise[];
+	p~Then~Print;
+	
+	p["Resolve", "Hey"];`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="print" type="Output"  >{`"Hey"`}</wljs-editor></WLJSWrapper>
+
+## SessionSubmit API change and Snooze
+We changed the default behavior of `SessionSubmit`: instead of spawning a delayed task in the WL event loop, it now adds a task to the end of the event loop almost immediately (with a lag of 1 ms).
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Module[{var = 3, before},
+	  SessionSubmit[var = 4];
+	  (* jump here, var is still 3 *)
+	  before = var;
+	  Pause[0.1];
+	  {before, var}
+	]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`{3,4}`}</wljs-editor></WLJSWrapper>
+
+Here, `SessionSubmit` returns control immediately, while the inner expression is pushed to the end of WL's internal event loop. Previously, it scheduled a task to run one second later, which could be misleading.
+
+### Snooze
+Another utility function is `Snooze[]`, which works similarly to `SessionSubmit` by placing a promise in the queue.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Module[{var = 3, before},
+	  Snooze[]~Then~Function[Null, 
+	    var = 4;
+	  ];
+	  (* jump here immediately *)
+	  before = var;
+	  Pause[0.1];
+	  {before, var}
+	]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`{3,4}`}</wljs-editor></WLJSWrapper>
+
+You can also chain it with `Await`, just like any `Promise` or `EventObject` inside an `AsyncFunction`. Here's an example without `Snooze[]`, using `TableAsync`, whose body is implicitly an `AsyncFunction`:
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Module[{time = 0}, TableAsync[
+	  time = AbsoluteTime[];
+	  Round[1000(AbsoluteTime[] - time)],
+	{i, 10}]] // WaitAll `}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`{0,0,0,0,0,0,0,0,0,0}`}</wljs-editor></WLJSWrapper>
+
+And with `Snooze[]` (each new iteration is placed at the end of the event loop):
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Module[{time = 0}, TableAsync[
+	  time = AbsoluteTime[];
+	  Snooze[] // Await;
+	  Round[1000(AbsoluteTime[] - time)],
+	{i, 10}]] // WaitAll `}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`{3,2,3,3,3,3,3,3,3,3}`}</wljs-editor></WLJSWrapper>
+
+Since the event loop is usually not busy, the delay is rather small.
+
+## Improved Symjascript backend support
+As you know, we've been using the Wolfram Kernel or Wolfram Engine as the core language interpreter for WLJS Notebook. The UI and the evaluation kernel harness are managed with Wolfram Language and JavaScript. However, several ABC-compatible platforms can run WL outside Wolfram Research, including:
+
+- [Mathics](https://mathics.org/) [Python]
+- [Symjascript](https://github.com/axkr/symja_android_library) (or Matheclipse) [Java]
+- [Woxi](https://woxi.ad-si.com/) [Rust]
+
+WLJS itself uses barely 10% of Wolfram Language and its standard library to manage cells and notebooks. In theory, we could switch to one of these solutions, leaving behind the restrictions and our dependency on WR. Basically, we'd go fully FOSS (as it should be). Right now, [**Symja**](https://www.symja.org/) is the only drop-in replacement that works out of the box for most features. Give it a try!
+
+> Symja - computer algebra language & symbolic math library. A collection of popular algorithms implemented in pure Java. Written and maintained by Axel Kramer since 2013
+
+### What works
+- Most `Plot*` and `Image*` functions
+- Symbolic and numeric computation, `D`, `Integrate`, and many more
+- `Manipulate`, `Animate`, and `Refresh`
+
+### How to use
+Unfortunately, there are no ready-to-use binaries for `symjascript`, so you'll need to build it yourself from [the source](https://github.com/axkr/symjascript). Axel has promised a major version update with stable releases in the coming year. Stay tuned!

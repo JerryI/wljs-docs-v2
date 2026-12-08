@@ -21,11 +21,23 @@ A constructor and also a derived class of [`EventObject`](../Misc/Events) which 
 Promise[] _Promise (* constructor *)
 ```
 
-To resolve or reject a promise - use [`EventFire`](../Misc/Events)
+To resolve or reject a promise, call it with the event name and the result or error data:
 
 ```wolfram
-EventFire[p_Promise, Resolve | Reject, data_]
+p = Promise[];
+p ~ Then ~ Print;
+p["Resolve", "Hey"];
 ```
+
+Use `p["Reject", error]` to reject it instead. These shortcuts are available since WLJS Notebook 3.3.0. The equivalent [`EventFire`](../Misc/Events) form is also supported:
+
+```wolfram
+EventFire[p_Promise, "Resolve" | "Reject", data_]
+```
+
+<Callout type="info">
+Since WLJS Notebook 3.3.0, symbolic `Resolve` and `Reject` event keys have been replaced with the strings `"Resolve"` and `"Reject"`. Update both `EventFire` calls and `EventHandler` rules in older code.
+</Callout>
 
 <Callout type="info">
 `Promise` is actively used in __async functions__. See more at [Async](../Misc/Async)
@@ -64,7 +76,7 @@ p = Promise[];
 
 Then[{1+1, p}, Function[result, Print]];
 Pause[3];
-EventFire[p, Resolve, 43];
+EventFire[p, "Resolve", 43];
 ```
 
 ### Example
@@ -74,8 +86,8 @@ Let's try with a multiple promise events
 p1 = Promise[];
 p2 = Promise[];
 
-SetTimeout[EventFire[p1, Resolve, Null], 1000];
-SetTimeout[EventFire[p2, Resolve, Null], 1500];
+SetTimeout[EventFire[p1, "Resolve", Null], 1000];
+SetTimeout[EventFire[p2, "Resolve", Null], 1500];
 
 Then[{p1,p2,Null}, Function[Null,
 	Echo["Resolved!"];

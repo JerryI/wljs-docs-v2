@@ -1,0 +1,648 @@
+%-------------------------------%Notebook%--------------------------------%
+ObjectFields:
+  - Objects
+  - Symbols
+%-------------------------------------------------------------------------%
+
+
+%---------------------------------%Cells%---------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+# Release Notes *3.3.0*
+<Now/>
+
+
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+# Release Notes *3.3.0*
+Tue 8 Dec 2026 00:26:13
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## Smarter cell removal
+We made it easier to recover a deleted input cell. As you know, there's a *Trashed cells* menu item.
+
+
+![](/attachments/Screenshot-2026-12-05-at-12.52.26%E2%80%AFAM-54e.png)
+
+
+Starting with this version, *Trashed cells* also saves a cell's contents when you clear it by selecting all its text and pressing Backspace — the usual <kbd>Ctrl/Cmd-A</kbd>, then <kbd>Backspace</kbd> twice. WLJS detects when a cell's contents are suddenly cleared, assumes you may be about to delete the cell, and saves it to *Trashed cells* ahead of time.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## Smarter cell removal
+We made it easier to recover a deleted input cell. As you know, there's a *Trashed cells* menu item.
+
+
+![](/attachments/Screenshot-2026-12-05-at-12.52.26%E2%80%AFAM-54e.png)
+
+
+Starting with this version, *Trashed cells* also saves a cell's contents when you clear it by selecting all its text and pressing Backspace — the usual <kbd >Ctrl/Cmd-A</kbd>, then <kbd >Backspace</kbd> twice. WLJS detects when a cell's contents are suddenly cleared, assumes you may be about to delete the cell, and saves it to *Trashed cells* ahead of time.
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## ⚠️ Breaking changes
+We refactored our Promise API to use plain strings instead of symbol to avoid possible context issues
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## ⚠️ Breaking changes
+We refactored our Promise API to use plain strings instead of symbol to avoid possible context issues
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+Diff["promise = Promise[];
+EventFire[promise, Resolve, 7];
+",
+"promise = Promise[];
+EventFire[promise, \"Resolve\", 7];
+", DiffGranularity->"Lines"]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+(*VB[*)(DiffObject[1, "Lines", <|"Changes" -> {{{1, 1} -> {"promise = Promise[];"}}, {2 -> {"EventFire[promise, Resolve, 7];"}, 2 -> {"EventFire[promise, \"Resolve\", 7];"}}}, "View" -> {Automatic}|>])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJp6YYG5qmJafoWiSlWeqapJpb6CaZWZgAWSkmycbJ5kaGiYYAqRUWVA=="*)(*]VB*)
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+This is now applied to all docs, example notebooks and other related project which utilizes promises.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+This is now applied to all docs, example notebooks and other related project which utilizes promises.
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## Important bug fixes
+- `Sound` and `Audio` no longer produce clicking noises in longer audio fragments.
+- Lengthy presentation evaluations no longer fail with a recursion limit exception.
+- `ExampleData` and `WordData` gracefully fall back to local example data and word lists if the cache is empty and the internet connection is broken.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## Important bug fixes
+- `Sound` and `Audio` no longer produce clicking noises in longer audio fragments.
+- Lengthy presentation evaluations no longer fail with a recursion limit exception.
+- `ExampleData` and `WordData` gracefully fall back to local example data and word lists if the cache is empty and the internet connection is broken.
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## Improved GeometricTransformation
+We fixed many issues with `GeometricTransformation` in 2D graphics.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## Improved GeometricTransformation
+We fixed many issues with `GeometricTransformation` in 2D graphics.
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Graphics[{
+  LightGray, Rectangle[{1, 1}, {2, 2}],
+  Orange, GeometricTransformation[
+    Rectangle[{1, 1}, {2, 2}],
+    RotationTransform[Pi/3, {1, 1}]
+  ],
+  Black, PointSize[0.025], Point[{1, 1}]
+}, ImageSize->250, Axes -> True, PlotRange -> {{0, 3}, {0, 3}}]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+(*VB[*)(FrontEndRef["F7cc1b608-a970-4551-9669-8e0b3a5ab437"])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJmycnGyaZGVjoJlqaG+iamJoa6lqamVnqWqQaJBknmiYmmRibAwCQ+RVf"*)(*]VB*)
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Graphics[{
+  LightGray, Rectangle[],
+  Blue, GeometricTransformation[
+    Rectangle[],
+    {{{1, 0.6}, {0, 1}}, {1.5, 0}}
+  ]
+}, ImageSize->250, Axes -> True, PlotRange -> {{-0.5, 3.5}, {-0.5, 1.5}}]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+(*VB[*)(Graphics[{GrayLevel[0.85], Rectangle[{0, 0}], RGBColor[0, 0, 1], GeometricTransformation[Rectangle[{0, 0}], {{{1, 0.6}, {0, 1}}, {1.5, 0}}]}, ImageSize -> 250, Axes -> True, PlotRange -> {{-0.5, 3.5}, {-0.5, 1.5}}])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KWkgRjEHkHAvSizIyEwuhoiACJ/M4hKIak6IfKVPallqTpExGLy2R8gFpSaXJOal56SmMSFrzgTSDGAijRlmTZC7k3N+Tn4RQi4TZAxEozjIntT83NSSoszkkKLEvOK0/KLcxJLM/DxSLEMRx8cDWw31z2N7bOYxYphXxAAGP+zR7AoqzUkFu88zNzE9NTizKjXzF6YCEMOxIrUYzAgpKk3FYkBATn5JENCHqficDnXGg/1QBo8Dfvkf9gDQDmXE"*)(*]VB*)
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Graphics[
+  GeometricTransformation[
+    {Orange, EdgeForm[Black], Rectangle[]},
+    {
+      TranslationTransform[{0, 0}],
+      RotationTransform[Pi/4],
+      TranslationTransform[{2, 0}] . ScalingTransform[{0.5, 1.5}]
+    }
+  ],
+  Axes -> True,
+  ImageSize->250,
+  PlotRange -> {{-1, 3}, {-0.5, 2}}
+]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+(*VB[*)(FrontEndRef["F309abcbd-eeda-44f6-9b89-9c12245f59dd"])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJGxtYJiYlJ6XopqamJOqamKSZ6VomWVjqWiYbGhmZmKaZWqakAACsRBaH"*)(*]VB*)
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+The JIT used in `Manipulate` supports it too.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+The JIT used in `Manipulate` supports it too.
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Manipulate[Graphics[{
+  Gray, Arrow[{{0, 0}, {1, 0}}],
+  Red, GeometricTransformation[
+    Arrow[{{0, 0}, {1, 0}}],
+    RotationTransform[n Degree]
+  ]
+}, Axes -> True, ImageSize->250, PlotRange -> 1.2], 
+{n,0,180,1}, ContinuousAction->True]
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## Autocompletion for frontend symbols
+Symbols you define in `.js` or `.mjs` cells now automatically appear in the autocomplete panel. For example:
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## Autocompletion for frontend symbols
+Symbols you define in `.js` or `.mjs` cells now automatically appear in the autocomplete panel. For example:
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+.js
+
+core.Aboba = (args, env) => {
+  return 'Yo';
+}
+
+%-------------------------------------------------------------------------%
+Display: js
+Type: Output
+%-------------------------------------------------------------------------%
+
+core.Aboba = (args, env) => {
+  return 'Yo';
+}
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+And now it appears in Wolfram land, too.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+And now it appears in Wolfram land, too.
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Aboba::usage 
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+"Frontend's defined symbol"
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## Improved DiffObject output form
+We added a completely new Git-like output form for `Diff`.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## Improved DiffObject output form
+We added a completely new Git-like output form for `Diff`.
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Diff["Hoy","Hey"]
+Diff[{Red, Green}, {Red, Green, Pink}]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+(*VB[*)(DiffObject[1, "Characters", <|"Changes" -> {{{1, 1} -> "H"}, {2 -> "o", 2 -> "e"}, {{3, 3} -> "y"}}, "View" -> {Automatic}|>])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJpyZapCalGpvpmlgkJ+qapCYm6iaamhvqmpiaGxiaJhlZGBtaAgCpohXl"*)(*]VB*)
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+(*VB[*)(DiffObject[1, "Elements", <|"Changes" -> {{{1, 1} -> {RGBColor[1, 0, 0], RGBColor[0, 1, 0]}}, {2 -> {}, 3 -> {RGBColor[1, 0.5, 0.5]}}}, "View" -> {Automatic}|>])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJJyVbmhiZGljopqUmG+qamJpb6loYG5vqmlsmGRiaJZukpRiZAwCTCBVp"*)(*]VB*)
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Diff[File["DiffTools/Assets/Samples/Text1.txt"], 
+ File["DiffTools/Assets/Samples/Text2.txt"]]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+(*VB[*)($18)(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJp5pZWhomJxnoGlkamOiaJCcm61qap1rqpiYbGqcZmhonm1maAQCZXhXI"*)(*]VB*)
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+The summary box is supported, too.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+The summary box is supported, too.
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Diff["Hoy","Hey"]["SummaryBox"]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+DiffObject[(*VB[*) 1, "Characters", <|"Changes" -> {{{1, 1} -> "H"}, {2 -> "o", 2 -> "e"}, {{3, 3} -> "y"}}, "View" -> {"SummaryBox"}|> (*,*)(*"1:eJzNjjuPwjAQhMPreBbXIVFBQQ+UdDwFEgIpAWoM3kAkxz6tHd3l37NOQAfdATqJZrQzs15/rb1y/ZzjOLpBMlQ/U4XhboDI5BG4F4Uhw5hiP2N38iQzJXgyLJUEP3+NF4E2v0uJy1pXvzl7OTc3EG4D+PY+qFvHX9BvprsVkgkPjEJb33+ZujLJxl2M4aA4eJ/k2r3e6MSQHQygJpNesq/cSIBXsgMwvpIiTtI1RvAoZ426udSAJlBSP0tro85/4FWpG4OA96QrXkBeIuv+hUwXaJgyoeEMJSOrYQ=="*)(*]VB*)]
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## Improved API for Promise
+We added a shortcut on `Promise` objects themselves for resolving or rejecting them. Instead of:
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## Improved API for Promise
+We added a shortcut on `Promise` objects themselves for resolving or rejecting them. Instead of:
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+p = Promise[];
+p~Then~Print;
+
+EventFire[p, "Resolve", "Hey"];
+
+%-------------------------------------------------------------------------%
+Display: print
+Type: Output
+%-------------------------------------------------------------------------%
+"Hey"
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+You can simply write:
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+You can simply write:
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+p = Promise[];
+p~Then~Print;
+
+p["Resolve", "Hey"];
+
+%-------------------------------------------------------------------------%
+Display: print
+Type: Output
+%-------------------------------------------------------------------------%
+"Hey"
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## SessionSubmit API change and Snooze
+We changed the default behavior of `SessionSubmit`: instead of spawning a delayed task in the WL event loop, it now adds a task to the end of the event loop almost immediately (with a lag of 1 ms).
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## SessionSubmit API change and Snooze
+We changed the default behavior of `SessionSubmit`: instead of spawning a delayed task in the WL event loop, it now adds a task to the end of the event loop almost immediately (with a lag of 1 ms).
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Module[{var = 3, before},
+  SessionSubmit[var = 4];
+  (* jump here, var is still 3 *)
+  before = var;
+  Pause[0.1];
+  {before, var}
+]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+{3,4}
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+Here, `SessionSubmit` returns control immediately, while the inner expression is pushed to the end of WL's internal event loop. Previously, it scheduled a task to run one second later, which could be misleading.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+Here, `SessionSubmit` returns control immediately, while the inner expression is pushed to the end of WL's internal event loop. Previously, it scheduled a task to run one second later, which could be misleading.
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+### Snooze
+Another utility function is `Snooze[]`, which works similarly to `SessionSubmit` by placing a promise in the queue.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+### Snooze
+Another utility function is `Snooze[]`, which works similarly to `SessionSubmit` by placing a promise in the queue.
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Module[{var = 3, before},
+  Snooze[]~Then~Function[Null, 
+    var = 4;
+  ];
+  (* jump here immediately *)
+  before = var;
+  Pause[0.1];
+  {before, var}
+]
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+{3,4}
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+You can also chain it with `Await`, just like any `Promise` or `EventObject` inside an `AsyncFunction`. Here's an example without `Snooze[]`, using `TableAsync`, whose body is implicitly an `AsyncFunction`:
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+You can also chain it with `Await`, just like any `Promise` or `EventObject` inside an `AsyncFunction`. Here's an example without `Snooze[]`, using `TableAsync`, whose body is implicitly an `AsyncFunction`:
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Module[{time = 0}, TableAsync[
+  time = AbsoluteTime[];
+  Round[1000(AbsoluteTime[] - time)],
+{i, 10}]] // WaitAll 
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+{0,0,0,0,0,0,0,0,0,0}
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+And with `Snooze[]` (each new iteration is placed at the end of the event loop):
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+And with `Snooze[]` (each new iteration is placed at the end of the event loop):
+
+%-------------------------------------------------------------------------%
+Type: Input
+%-------------------------------------------------------------------------%
+Module[{time = 0}, TableAsync[
+  time = AbsoluteTime[];
+  Snooze[] // Await;
+  Round[1000(AbsoluteTime[] - time)],
+{i, 10}]] // WaitAll 
+
+%-------------------------------------------------------------------------%
+Type: Output
+%-------------------------------------------------------------------------%
+{3,2,3,3,3,3,3,3,3,3}
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+Since the event loop is usually not busy, the delay is rather small.
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+Since the event loop is usually not busy, the delay is rather small.
+
+%-------------------------------------------------------------------------%
+Props:
+  Hidden: true
+Type: Input
+%-------------------------------------------------------------------------%
+.md
+## Improved Symjascript backend support
+As you know, we've been using the Wolfram Kernel or Wolfram Engine as the core language interpreter for WLJS Notebook. The UI and the evaluation kernel harness are managed with Wolfram Language and JavaScript. However, several ABC-compatible platforms can run WL outside Wolfram Research, including:
+
+- [Mathics](https://mathics.org/) [Python]
+- [Symjascript](https://github.com/axkr/symja_android_library) (or Matheclipse) [Java]
+- [Woxi](https://woxi.ad-si.com/) [Rust]
+
+WLJS itself uses barely 10% of Wolfram Language and its standard library to manage cells and notebooks. In theory, we could switch to one of these solutions, leaving behind the restrictions and our dependency on WR. Basically, we'd go fully FOSS (as it should be). Right now, [**Symja**](https://www.symja.org/) is the only drop-in replacement that works out of the box for most features. Give it a try!
+
+> Symja - computer algebra language & symbolic math library. A collection of popular algorithms implemented in pure Java. Written and maintained by Axel Kramer since 2013
+
+### What works
+- Most `Plot*` and `Image*` functions
+- Symbolic and numeric computation, `D`, `Integrate`, and many more
+- `Manipulate`, `Animate`, and `Refresh`
+
+### How to use
+Unfortunately, there are no ready-to-use binaries for `symjascript`, so you'll need to build it yourself from [the source](https://github.com/axkr/symjascript). Axel has promised a major version update with stable releases in the coming year. Stay tuned!
+
+%-------------------------------------------------------------------------%
+Display: markdown
+Type: Output
+%-------------------------------------------------------------------------%
+## Improved Symjascript backend support
+As you know, we've been using the Wolfram Kernel or Wolfram Engine as the core language interpreter for WLJS Notebook. The UI and the evaluation kernel harness are managed with Wolfram Language and JavaScript. However, several ABC-compatible platforms can run WL outside Wolfram Research, including:
+
+- [Mathics](https://mathics.org/) [Python]
+- [Symjascript](https://github.com/axkr/symja_android_library) (or Matheclipse) [Java]
+- [Woxi](https://woxi.ad-si.com/) [Rust]
+
+WLJS itself uses barely 10% of Wolfram Language and its standard library to manage cells and notebooks. In theory, we could switch to one of these solutions, leaving behind the restrictions and our dependency on WR. Basically, we'd go fully FOSS (as it should be). Right now, [**Symja**](https://www.symja.org/) is the only drop-in replacement that works out of the box for most features. Give it a try!
+
+> Symja - computer algebra language & symbolic math library. A collection of popular algorithms implemented in pure Java. Written and maintained by Axel Kramer since 2013
+
+### What works
+- Most `Plot*` and `Image*` functions
+- Symbolic and numeric computation, `D`, `Integrate`, and many more
+- `Manipulate`, `Animate`, and `Refresh`
+
+### How to use
+Unfortunately, there are no ready-to-use binaries for `symjascript`, so you'll need to build it yourself from [the source](https://github.com/axkr/symjascript). Axel has promised a major version update with stable releases in the coming year. Stay tuned!
+
+%------------------------------%EndOfCells%-------------------------------%
+
+
+
+%--------------------------------%Objects%--------------------------------%
+Key: F309abcbd-eeda-44f6-9b89-9c12245f59dd
+%-------------------------------------------------------------------------%
+<|"Public" -> Hold[Graphics[GeometricTransformation[{RGBColor[1, 0.5, 0], EdgeForm[GrayLevel[0]], Rectangle[{0, 0}]}, {TransformationFunction[{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}], TransformationFunction[{{1/Sqrt[2], -(1/Sqrt[2]), 0}, {1/Sqrt[2], 1/Sqrt[2], 0}, {0, 0, 1}}], TransformationFunction[{{0.5, 0., 2.}, {0., 1.5, 0.}, {0., 0., 1.}}]}], Axes -> True, ImageSize -> 250, PlotRange -> {{-1, 3}, {-0.5, 2}}]]|>
+
+%-------------------------------------------------------------------------%
+Key: F7cc1b608-a970-4551-9669-8e0b3a5ab437
+%-------------------------------------------------------------------------%
+<|"Public" -> Hold[Graphics[{GrayLevel[0.85], Rectangle[{1, 1}, {2, 2}], RGBColor[1, 0.5, 0], GeometricTransformation[Rectangle[{1, 1}, {2, 2}], {{{1/2, (-2^(-1))*Sqrt[3]}, {Sqrt[3]/2, 1/2}}, {(1 + Sqrt[3])/2, (1 - Sqrt[3])/2}}], GrayLevel[0], PointSize[0.025], Point[{1, 1}]}, ImageSize -> 250, Axes -> True, PlotRange -> {{0, 3}, {0, 3}}]]|>
+
+%-------------------------------------------------------------------------%
+Key: Fbc942508-fec1-4579-8335-79b016c4fd27
+%-------------------------------------------------------------------------%
+<|"Public" -> Hold[ViewDecorator["H", "<span style=\"font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;\" class=\"wljs-card\">{RGBColor[1, 0, 0], RGBColor[0, 1, 0], <span style=\"background:#dafbe1;color:#116329;\">RGBColor[1, 0.5, 0.5]</span>}</span>"]]|>
+
+%-------------------------------------------------------------------------%
+Key: Fe6991cb0-2904-4cac-97e9-ec13f153c696
+%-------------------------------------------------------------------------%
+<|"Public" -> Hold[ViewDecorator["H", "<div style=\"display:inline-block;box-sizing:border-box;width:640px;height:180px;min-width:220px;min-height:80px;max-width:100%;resize:both;overflow:auto;background:#ffffff;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;\" class=\"wljs-card\"><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ddf4ff;color:#0969da;\">@@ -1,5 +1,5 @@</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffffff;color:#57606a;\"> The first output still shows the value from when x was 5, even though it is now</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffffff;color:#57606a;\"> 7. This is useful if you want to see a history of what you</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffebe9;color:#82071e;\">-have been doing. But you may want a fundamentally different kind of</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+have been doing. However, you may want a fundamentally different kind of</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffffff;color:#57606a;\"> output, one that is automatically updated to always reflect its current value.</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffffff;color:#57606a;\"> This new kind of output is provided by Dynamic.</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ddf4ff;color:#0969da;\">@@ -18,3 +18,12 @@</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffffff;color:#57606a;\"> displayed above:</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffffff;color:#57606a;\"> </div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffebe9;color:#82071e;\">-(* TODO: Add examples here *)</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+x = 9;</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+x = 15;</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+x = 10;</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+The first two static outputs are still 25 and 49 respectively, but the single</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+dynamic output now displays 100, the square of the last value of x. (This</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+sentence will, of course, become incorrect as soon as the value of x is changed</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+again.)</div></div>"]]|>
+
+%-------------------------------------------------------------------------%
+Key: Fea8ebe36-48ca-4eaa-a571-457015b28319
+%-------------------------------------------------------------------------%
+<|"Public" -> Hold[ViewDecorator["H", "<span style=\"font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;\" class=\"wljs-card\">H<span style=\"background:#ffebe9;color:#82071e;text-decoration:line-through;\">o</span><span style=\"background:#dafbe1;color:#116329;\">e</span>y</span>"]]|>
+
+%-------------------------------------------------------------------------%
+Key: Fed315fcd-8bf9-4e78-b684-4ed4c3c721a1
+%-------------------------------------------------------------------------%
+<|"Public" -> Hold[ViewDecorator["H", "<div style=\"display:inline-block;box-sizing:border-box;width:640px;height:180px;min-width:220px;min-height:80px;max-width:100%;resize:both;overflow:auto;background:#ffffff;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;\" class=\"wljs-card\"><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ddf4ff;color:#0969da;\">@@ -1,2 +1,2 @@</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffffff;color:#57606a;\"> promise = Promise[];</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#ffebe9;color:#82071e;\">-EventFire[promise, Resolve, 7];</div><div style=\"white-space:pre;padding:2px 12px;border-left:3px solid transparent;background:#dafbe1;color:#116329;\">+EventFire[promise, &quot;Resolve&quot;, 7];</div></div>"]]|>
+
+%-------------------------------------------------------------------------%
+Key: 96
+%-------------------------------------------------------------------------%
+<|"Public" -> Hold[EditorView["0[0]", "ReadOnly" -> True, "Selectable" -> False]]|>
+
+%-----------------------------%EndOfObjects%------------------------------%
+
+
+
+%--------------------------------%Symbols%--------------------------------%
+%-----------------------------%EndOfSymbols%------------------------------%
+
+
+
+
+
+%-----------------------------%EndOfNotebook%-----------------------------%

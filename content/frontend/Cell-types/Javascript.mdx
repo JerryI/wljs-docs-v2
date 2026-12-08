@@ -172,6 +172,30 @@ return canvas;
 ### Communication with the Wolfram Kernel
 You can define any *frontend symbol* using JavaScript cells.
 
+#### Frontend symbol autocomplete
+
+Since WLJS Notebook 3.3.0, frontend symbols defined in `.js` or `.mjs` cells automatically appear in Wolfram Language autocomplete. Define a symbol on `core`:
+
+```javascript
+.js
+core.FrontendGreeting = (args, env) => {
+  return 'Hello';
+};
+```
+
+The symbol also receives a usage message in the kernel:
+
+```wolfram
+FrontendGreeting::usage
+(* "Frontend's defined symbol" *)
+```
+
+Its implementation still runs on the frontend. Use [`FrontFetch`](../Frontend-IO/FrontFetch) to evaluate it and fetch its result:
+
+```wolfram
+FrontendGreeting[] // FrontFetch
+```
+
 <Cards>
 
 <Card

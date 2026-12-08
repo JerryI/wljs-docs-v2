@@ -95,17 +95,28 @@ Button[
 </Accordions>
 
 ## Microtasks
-Wolfram Kernel has some sort of event loop serving all external events and timers.
-To scheldule something to run after the current execution use `SessionSubmit`:
+The Wolfram Kernel event loop serves external events and timers. Use [`SessionSubmit`](../Parallel-Computing/SessionSubmit) to queue an expression and return control immediately. Since WLJS Notebook 3.3.0, the expression is added to the end of the event loop with a nominal delay of 1 millisecond, replacing the previous one-second delay:
 
 ```wolfram
 x = 0;
 
 EventHandler[InputButton["Press me"], Function[Null,
-  SessionSubmit[x=x+1]; (* non blocking, x is still 0 *)
+  SessionSubmit[x=x+1]; (* non-blocking; x has not been incremented yet *)
   Echo[x]; (* do something else *)
 ]]
 ```
+
+To yield through a promise, use [`Snooze[]`](../Misc/Snooze). It can be chained with `Then`, or awaited inside an `AsyncFunction`. For example, `TableAsync` supports `Await` in its body, so each iteration can yield to pending events:
+
+```wolfram
+TableAsync[
+  Snooze[] // Await;
+  i^2,
+  {i, 10}
+] // WaitAll
+```
+
+Use this `WaitAll` example in a normal input cell. Consume the promise with `Then` in an event handler, or with `Await` inside an `AsyncFunction`. `Snooze[]` does not specify a fixed waiting interval; use [`PauseAsync`](../Misc/Async#pauseasync) for a timed pause.
 
 ## Asynchronous functions
 
@@ -221,10 +232,10 @@ Then[f[], Speak];
 To simulate async events, use these buttons:
 
 ```wolfram
-Button["p1", EventFire[p1, Resolve, True]]
-Button["p2A", EventFire[p2, Resolve, 1]]
-Button["p2B", EventFire[p2, Resolve, 5]]
-Button["p3", EventFire[p3, Resolve, 10]]
+Button["p1", EventFire[p1, "Resolve", True]]
+Button["p2A", EventFire[p2, "Resolve", 1]]
+Button["p2B", EventFire[p2, "Resolve", 5]]
+Button["p3", EventFire[p3, "Resolve", 10]]
 ```
 
 ### Await-aware control flow

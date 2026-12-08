@@ -440,6 +440,12 @@ import {Projector} from 'lucide-react'
 
 <Callout type="idea">Projecting the same cell will refresh the content of the existing window</Callout>
 
+### Recover deleted or cleared cells
+
+Open **Trashed cells** from the notebook menu to recover a deleted input cell. Since WLJS Notebook 3.3.0, WLJS also saves the contents when you clear all text in an input cell at once, before the cell itself is deleted.
+
+This covers the common sequence of selecting all text with <kbd>Ctrl-A</kbd> or <kbd>⌘-A</kbd> and pressing <kbd>Backspace</kbd> twice: the first press clears the text, and the second removes the empty cell. Check **Trashed cells** to retrieve the saved input.
+
 ### Context menu
 Extended context menu provides you the following features on selected text
 

@@ -25,18 +25,18 @@ import { Tabs, Tab } from 'fumadocs-ui/components/tabs';
 
 <Tabs items={['Windows', 'Mac','GNU/Linux', 'Docker', 'Homebrew']}>
   <Tab value="Mac">
-    - [Apple Silicon](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.2.2/wljs-notebook-3.2.2-arm64-macos.dmg)
-    - [Intel](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.2.2/wljs-notebook-3.2.2-x64-macos.dmg)
+    - [Apple Silicon](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-arm64-macos.dmg)
+    - [Intel](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-x64-macos.dmg)
   </Tab>
   <Tab value="Windows">
-    - [x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.2.2/wljs-notebook-3.2.2-x64-win.exe)
+    - [x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-x64-win.exe)
   </Tab>
   <Tab value="GNU/Linux">
-    - [DEB x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.2.2/wljs-notebook-3.2.2-amd64-gnulinux.deb)
-    - [DEB ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.2.2/wljs-notebook-3.2.2-arm64-gnulinux.deb)
-    - [AppImage x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.2.2/wljs-notebook-3.2.2-x86_64-gnulinux.AppImage)
-    - [AppImage ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.2.2/wljs-notebook-3.2.2-arm64-gnulinux.AppImage)
-    - [RPM x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.2.2/wljs-notebook-3.2.2-x86_64-gnulinux.rpm)
+    - [DEB x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-amd64-gnulinux.deb)
+    - [DEB ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-arm64-gnulinux.deb)
+    - [AppImage x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-x86_64-gnulinux.AppImage)
+    - [AppImage ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-arm64-gnulinux.AppImage)
+    - [RPM x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.3.0/wljs-notebook-3.3.0-x86_64-gnulinux.rpm)
   </Tab>
   <Tab value="Docker">
 
@@ -47,7 +47,7 @@ docker run -it \
   -v ~/wljs/tmp:/tmp \
   -p 8000:3000 \
   --name wljs \
-  ghcr.io/wljsteam/wljs-notebook:3.2.2
+  ghcr.io/wljsteam/wljs-notebook:3.3.0
 ```
 
 Make sure the `tmp` and `wljs` directories are writable.
@@ -72,13 +72,27 @@ see also
 <Accordion title="Does it require an internet connection?">
 WLJS itself does not require a permanent internet connection. Wolfram Engine needs one for:
 
-1. first-time activation;
+1. first-time activation (only if you are using Wolfram Engine as a backend);
 2. online features such as downloading neural networks, fetching natural-language data, or accessing online databases.
 
 If you do not use those online features, the application can run fully offline after activation.
 
 </Accordion>
 </Accordions>
+
+## Alternative backends
+
+WLJS Notebook 3.3.0 improves support for **Symja (Symjascript/Matheclipse)** as an open-source alternative to Wolfram Engine. The supported functionality includes most `Plot*` and `Image*` functions, symbolic and numeric computation such as `D` and `Integrate`, and `Manipulate`, `Animate`, and `Refresh`.
+
+For this release, `symjascript` must be built from [its source repository](https://github.com/axkr/symjascript); the 3.3.0 release notes do not provide ready-to-use binaries. Follow the build instructions in that repository. This alternative does not imply full compatibility with every Wolfram Engine feature.
+
+```bash
+symjascript -f Scripts/start.wls
+```
+
+See the [3.3.0 backend release notes](../releases/3.3.0#improved-symjascript-backend-support) for the release's scope. Woxi remains an experimental integration described in the [3.1.3 release notes](../releases/3.1.3#experiments-with-woxi).
+
+## Platform-specific installation
 
 ### Windows
 Download and install the latest `.exe`. *Only the x86-64 architecture is supported.*
@@ -181,6 +195,7 @@ Some features require the WLJS desktop app:
 - `Rasterize` - expressions rasterization
 - `SystemOpen` - open files/folders using OS system calls
 - `SystemInputDialog` - open system file dialog
+- Exporting slides to PDF
 </Callout>
 
 ### Running from source

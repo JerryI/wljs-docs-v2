@@ -566,7 +566,7 @@ So far everything was rather static. Our approach is still the least advanced am
 	    }
 	  }], Button["Continue", Beep[]; With[{d = Join[data, <|"Corners" -> corners|>]},
 	    ClearAll[handle, lines, corners];
-	    EventFire[p, Resolve, d]
+	    EventFire[p, "Resolve", d]
 	  ]]}]
 	]`}</wljs-editor></WLJSWrapper>
 
@@ -622,7 +622,7 @@ However, for a mini app to work, we need to define a few more initialization cel
 	  Then[p, Function[result,
 	    d = result;
 	    NotebookClose[win];
-	    EventFire[promise, Resolve, d];
+	    EventFire[promise, "Resolve", d];
 	    ClearAll[d];
 	  ]];
 	  promise

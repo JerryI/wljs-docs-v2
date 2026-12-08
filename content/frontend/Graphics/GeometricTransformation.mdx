@@ -1,0 +1,76 @@
+---
+title: GeometricTransformation
+description: Transform 2D graphics with transformation functions, affine matrices, or lists of transformations, including updates in Manipulate.
+update: true
+---
+
+```wolfram
+GeometricTransformation[primitives, transform]
+```
+
+Applies a geometric transformation to a primitive or group of primitives in [`Graphics`](./Graphics). WLJS Notebook 3.3.0 improves support for 2D transformations, including the forms below. For 3D objects, see [`GeometricTransformation` in Graphics3D](../Graphics3D/GeometricTransformation).
+
+## Transformation functions
+
+Use a transformation such as `RotationTransform`, `TranslationTransform`, or `ScalingTransform`. This example rotates a rectangle around `{1, 1}`:
+
+```wolfram
+Graphics[{
+  LightGray, Rectangle[{1, 1}, {2, 2}],
+  Orange, GeometricTransformation[
+    Rectangle[{1, 1}, {2, 2}],
+    RotationTransform[Pi/3, {1, 1}]
+  ],
+  Black, PointSize[0.025], Point[{1, 1}]
+}, Axes -> True, PlotRange -> {{0, 3}, {0, 3}}]
+```
+
+## Matrix and translation
+
+The affine form `{matrix, vector}` maps each point `p` to `matrix.p + vector`. In 2D, use a 2-by-2 matrix and a two-component translation vector:
+
+```wolfram
+Graphics[{
+  LightGray, Rectangle[],
+  Blue, GeometricTransformation[
+    Rectangle[],
+    {{{1, 0.6}, {0, 1}}, {1.5, 0}}
+  ]
+}, Axes -> True, PlotRange -> {{-0.5, 3.5}, {-0.5, 1.5}}]
+```
+
+## Multiple transformations
+
+A list of transformations draws a transformed copy for each entry. Transformation functions can also be composed with `Dot`:
+
+```wolfram
+Graphics[
+  GeometricTransformation[
+    {Orange, EdgeForm[Black], Rectangle[]},
+    {
+      TranslationTransform[{0, 0}],
+      RotationTransform[Pi/4],
+      TranslationTransform[{2, 0}] . ScalingTransform[{0.5, 1.5}]
+    }
+  ],
+  Axes -> True,
+  PlotRange -> {{-1, 3}, {-0.5, 2}}
+]
+```
+
+## Manipulate updates
+
+The [`Manipulate` JIT transpiler](../GUI/Manipulate#jit-transpiler) supports changing the transformation in 2D graphics. Keep the graphics structure stable while changing the transformation parameter:
+
+```wolfram
+Manipulate[
+  Graphics[{
+    Gray, Arrow[{{0, 0}, {1, 0}}],
+    Red, GeometricTransformation[
+      Arrow[{{0, 0}, {1, 0}}],
+      RotationTransform[n Degree]
+    ]
+  }, Axes -> True, PlotRange -> 1.2],
+  {n, 0, 180, 1}, ContinuousAction -> True
+]
+```

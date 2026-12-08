@@ -66,6 +66,8 @@ Once a symbol is defined in the `Global`` context of a Wolfram Kernel session, i
 
 At startup, the Wolfram Kernel loads all imported packages, reads `::usage` directives for defined symbols.
 
+Since WLJS Notebook 3.3.0, frontend symbols defined in `.js` or `.mjs` cells also appear automatically in autocomplete and receive a `::usage` message in the kernel. See [frontend symbol autocomplete](./Javascript#frontend-symbol-autocomplete) for an example.
+
 <Callout>We support fuzzy search, i.e typing `llp` will find candidates like `ListLogPlot` and `ListLinePlot`</Callout>
 
 ### Autocomplete for loaded packages

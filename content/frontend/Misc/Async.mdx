@@ -61,6 +61,15 @@ Works similarly to `Pause`, but returns a [Promise](../Misc/Promise).
 Then[PauseAsync[3], Beep];
 ```
 
+### `Snooze`
+[`Snooze[]`](./Snooze) returns a promise whose resolution is queued at the end of the Wolfram Language event loop. Use it with `Then`, or with `Await` inside an asynchronous function, to yield before continuing:
+
+```wolfram
+Snooze[] ~ Then ~ Function[Null, Print["Continuing"]];
+```
+
+Unlike a timed pause, its delay depends on the event loop. Available since WLJS Notebook 3.3.0.
+
 ### `TableAsync`
 Works similarly to `Table`, but the inner expression can be an implicit `AsyncFunction`.
 

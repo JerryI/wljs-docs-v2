@@ -917,7 +917,7 @@ makePreview[data_, p_Promise] := Module[{lines, corners, handle},
     }
   }], Button["Continue", Beep[]; With[{d = Join[data, <|"Corners" -> corners|>]},
     ClearAll[handle, lines, corners];
-    EventFire[p, Resolve, d]
+    EventFire[p, "Resolve", d]
   ]]}]
 ]
 
@@ -1107,7 +1107,7 @@ proceedWithData[data_] := With[{d = Unique[], promise = Promise[]},
   Then[p, Function[result,
     d = result;
     NotebookClose[win];
-    EventFire[promise, Resolve, d];
+    EventFire[promise, "Resolve", d];
     ClearAll[d];
   ]];
   promise
