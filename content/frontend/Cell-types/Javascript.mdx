@@ -214,6 +214,32 @@ FrontendGreeting[] // FrontFetch
 
 </Cards>
 
+### Type conversions
+
+#### Returning values to the Wolfram kernel
+
+| JavaScript return value | Wolfram Language value |
+| --- | --- |
+| `number` | Number |
+| `string` | `String` |
+| `Array` | `List` |
+| Plain object | `Association` |
+| Typed array | `NumericArray` |
+
+#### Interpreting Wolfram Language inputs in JavaScript
+
+| Wolfram Language input | JavaScript value |
+| --- | --- |
+| Number | `number` |
+| `String` | `string` |
+| `List` | `Array` |
+| `Association` | Plain object |
+| `ByteArray` | Binary blob |
+| `NumericArray` or packed array | `NumericArrayObject` |
+| `Symbol` | Result of evaluating the symbol |
+
+For a symbol, WLJS first looks for a frontend definition and evaluates it with the supplied arguments. __If it finds no definition, WLJS fetches the symbol’s own value from the kernel and treats the symbol as dynamic__ (used often in dynamics).
+
 ## MJS Javascript
 Type `.mjs` in the first line of an input cell and start writing Javascript on a new line. This type of Javascript cells allows to __import modules__ and bundle them using Node.js to run in the output cells. 
 
