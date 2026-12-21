@@ -3,7 +3,9 @@
   "icon": "BetweenVerticalEnd",
   "pages": [
     "Wolfram-Language",
-    "Javascript",    
+    "Javascript",
+    "Python",
+    "C",
     "Markdown",
     "Slide",
     "Misc",

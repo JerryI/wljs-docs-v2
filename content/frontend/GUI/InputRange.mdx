@@ -27,6 +27,13 @@ On MacOS devices it provides a haptic feedback when dragged
 </Callout>
 
 ## Options
+### `"MouseWheelRate"`
+Click the numerical input field and scroll up or down to change the value by the slider's step. Wheel input is enabled by default (`Automatic`). Set `"MouseWheelRate" -> False` to disable it for that control.
+
+```wolfram
+InputRange[0, 1, 0.1, "MouseWheelRate" -> 10]
+```
+
 ### `"Label"`
 Adds a label to a slider. String labels recognize TeX-style `_{...}` and
 `^{...}` sequences and convert supported characters to Unicode subscripts or

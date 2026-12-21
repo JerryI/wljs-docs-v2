@@ -18,6 +18,8 @@ The notebook interface is simply a separate view-component of the app that loads
 A key component of WLJS Notebook is its deep integration with JavaScript. Unlike most notebook solutions, we do not convert cell content into a special format before rendering it on the page. To display a graph, code, or button, we send the Wolfram Expression directly to the browser and let JavaScript interpret it in place. To enable this, we implemented a compact (~3 kB) JavaScript-based WL interpreter called the *WLJS Interpreter*. In fact, our API also relies on Wolfram Expressions—handling all dynamics, graphics, sound, and even GUI management through the WLJS Interpreter. There is a 1:1 correspondence between most JavaScript objects and Wolfram Expressions.
 
 ## Communication
+When a notebook is saved, the Wolfram evaluation kernel serializes the frontend objects and symbol values the notebook needs into Wolfram Expression Format (WXF). The main kernel receives this binary data over WSTP. Draining the link buffer during large transfers helps keep memory use down while saving notebooks with large outputs.
+
 We use as much SSR (Server-Side Rendering) as possible via a basic HTTP channel. The *main kernel* establishes a WebSocket connection to provide interactivity and avoid long polling. Each *evaluation kernel* (limited to one by the freeware license) has its own dedicated WebSocket connection to the page. This approach ensures optimal performance for dynamic evaluations involving real-time video streaming or updating $10^6$ polygons in a 3D plot. We use a binary protocol instead of a text-based one to update data within expressions.
 
 ## Wolfram Paclets

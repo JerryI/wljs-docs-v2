@@ -897,6 +897,10 @@ window.aflatten = aflatten;
 
 window.isNumeric = isNumeric;
 
+function globalOrSystem(name) {
+  return name.startsWith('System`') || name.startsWith('Global`')
+}
+
 var interpretate = (d, env = {}) => {        
 
   if (typeof d === 'undefined') {
@@ -1046,7 +1050,16 @@ var interpretate = (d, env = {}) => {
 
       return c[i][name](args, env);    
     }
+  }  //Normally this is not needed, contexts are stipped automatically on export
+  //for some older versions of WLJS it may be necessary still
+  if (globalOrSystem(name)) {
+    if (Array.isArray(d)) {
+      d[0] = d[0].replace(/System`|Global`/, '');
+      console.log('Resolving System/Global to core...');
+      return interpretate(d, env);
+    }
   }
+  
   return (interpretate.anonymous(d, env));          
 };
 

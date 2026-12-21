@@ -1,0 +1,145 @@
+---
+title: C
+description: Compile C functions in a notebook cell and call them from Wolfram Language with CEvaluate and CEvaluateAsync.
+---
+
+Put `.c` on the first line of an input cell. WLJS needs a C11-compatible compiler such as Zig. Evaluate this cell to compile the function and start a worker process. The output shows its process ID.
+
+```c
+.c
+#include <stdlib.h>
+
+static WxfValue plusOne(WxfArgs *args, uint32_t argc) {
+    if (argc != 1) abort();
+    int64_t value = wxf_next_int(args);
+    if (value == INT64_MAX) abort();
+    return wxf_int(value + 1);
+}
+```
+
+Call the function by name from a Wolfram Language cell in the same notebook.
+
+```wolfram
+CEvaluate[plusOne[34]]
+(* 35 *)
+```
+
+Each notebook has its own C worker. Successfully evaluating a `.c` cell replaces that notebook's previous worker, so put functions you need together in the same cell.
+
+## Read arguments and return values
+
+C cell callbacks use the following signature. `argc` gives the argument count, and `args` points to the sequence of Wolfram Expression Format (WXF) arguments.
+
+```c
+static WxfValue my_function(WxfArgs *args, uint32_t argc);
+```
+
+Check `argc` before reading. Each reader consumes one argument, evaluating a nested registered call if necessary. Read successive arguments in separate statements. C can evaluate the two reads in `combine(wxf_next_int(args), wxf_next_int(args))` in either order. The worker skips unread arguments without invoking their nested callbacks.
+
+### Wolfram arguments, C values, and return constructors
+
+| WL argument | C reader | C value | Return constructor |
+| --- | --- | --- | --- |
+| Integer in signed 64-bit range | `wxf_next_int(args)` | `int64_t` | `wxf_int(value)` |
+| Machine real, e.g. `2.0` | `wxf_next_real(args)` | `double` | `wxf_real(value)` |
+| String | `wxf_next_string(args)` | `const char *`, NUL-terminated UTF-8 | `wxf_string(pointer)` |
+| Packed array, supported `NumericArray`, or numeric list | `wxf_next_array(args)` | `const WxfArray *` | `wxf_array(array)`, `wxf_make_array(...)`, or `wxf_output_array(...)` |
+| Any supported value | `wxf_next(args)` | `WxfValue` | Return the value directly |
+
+The default checked worker requires the type expected by each reader. For example, pass `2.0` to `wxf_next_real`. To accept several types, read a `WxfValue` with `wxf_next(args)` and switch on `value.kind`. The cases `WXF_INT`, `WXF_REAL`, `WXF_STRING`, and `WXF_ARRAY` select `value.as.integer`, `value.as.real`, `value.as.string`, and `value.as.array`, respectively.
+
+This callback accepts a rectangular array of 32- or 64-bit reals, followed by a scale and an offset. It returns 64-bit reals with the input dimensions.
+
+```c
+.c
+#include <stdlib.h>
+
+static WxfValue scaleAdd(WxfArgs *args, uint32_t argc) {
+    if (argc != 3) abort();
+    const WxfArray *a = wxf_next_array(args);
+    double scale = wxf_next_real(args);
+    double offset = wxf_next_real(args);
+    if ((a->type != WXF_F32 && a->type != WXF_F64) || a->override_count)
+        abort();
+
+    double *out = wxf_alloc(args, (size_t)a->count * sizeof(*out));
+    for (uint32_t i = 0; i < a->count; ++i)
+        out[i] = scale * wxf_array_real(a, i) + offset;
+    return wxf_make_array(args, WXF_F64, out, a->rank, a->dims);
+}
+```
+
+```wolfram
+data = Developer`ToPackedArray[{{1., 2.}, {3., 4.}}];
+CEvaluate[scaleAdd[data, 2.0, 0.5]]
+(* {{2.5, 4.5}, {6.5, 8.5}} *)
+```
+
+The cell registers `scaleAdd` automatically. If you supply your own `WxfBinding` table, match each head's full Wolfram context and name. Leave the head undefined in Wolfram Language so the kernel passes the expression to C. In `CEvaluate[scaleAdd[scaleAdd[data, 2., 0.], 1., 0.5]]`, the outer callback's `wxf_next_array` reads the result of the inner call.
+
+### Reading arrays
+
+A `WxfArray` describes flat row-major data. The last dimension changes fastest. In a rectangular matrix, the zero-based index of an element is `row * a->dims[1] + column`.
+
+| Field | Meaning |
+| --- | --- |
+| `count` | Number of elements. Multiply by the element width to get the byte count. |
+| `rank`, `dims` | Number of dimensions and the size of each dimension. |
+| `type` | Element type, listed below. |
+| `data` | Borrowed pointer to the elements. Treat the input as read-only. |
+| `wire_order` | When set, the elements are little-endian WXF bytes and may be unaligned. |
+| `numeric_array` | When set, returning the descriptor preserves the `NumericArray` wrapper for a nonempty rectangular result. |
+| `override_count`, `overrides` | Number and locations of shape exceptions in a ragged list. Zero means the shape is regular. |
+
+| Element types | Matching native C types | Bytes per element |
+| --- | --- | --- |
+| `WXF_I8`, `WXF_U8` | `int8_t`, `uint8_t` | 1 |
+| `WXF_I16`, `WXF_U16` | `int16_t`, `uint16_t` | 2 |
+| `WXF_I32`, `WXF_U32` | `int32_t`, `uint32_t` | 4 |
+| `WXF_I64`, `WXF_U64` | `int64_t`, `uint64_t` | 8 |
+| `WXF_F32`, `WXF_F64` | `float`, `double` | 4, 8 |
+
+For zero-based element access, use `wxf_array_int(a, i)` for signed integers, `wxf_array_uint(a, i)` for unsigned integers, and `wxf_array_real(a, i)` for floating-point values. These readers handle alignment and byte order and read one element at a time. Choose the reader for the element's type family.
+
+The worker borrows packed array and `NumericArray` payloads directly from the input buffer. It decodes ordinary numeric lists into scratch storage, using `int64_t` for integer leaves and `double` for real leaves. To choose the input width explicitly, use a Wolfram expression such as `NumericArray[data, "UnsignedInteger8"]`. `"Byte"` also selects unsigned bytes.
+
+A `WXF_U8` byte payload can be read through a `const uint8_t *`. For wider elements, casting a wire pointer can give an unaligned read. To get a writable, aligned copy in native byte order, allocate scratch for the original element type and call `wxf_array_copy_native`. For example, after checking `a->type == WXF_F64`:
+
+```c
+double *copy = wxf_alloc(args, (size_t)a->count * sizeof(*copy));
+wxf_array_copy_native(a, copy);
+```
+
+For ragged lists, the worker flattens the leaves in traversal order. Numeric leaves must share an element type and depth. Empty branches are supported. Each entry in `dims` records the first length seen at that depth, and `overrides` records other lengths by preorder node index. Return `wxf_array(a)` to preserve the shape. A callback that needs a rectangular grid can reject `a->override_count != 0`, as `scaleAdd` does above.
+
+### Scratch, output, and ownership
+
+| Region | Purpose and lifetime |
+| --- | --- |
+| Input | Read-only serialized request. The worker reuses the buffer for later requests. |
+| Scratch | Writable temporary data and decoded metadata. `wxf_alloc(args, bytes)` reserves aligned, uninitialized space. The standard worker has 64 MiB of scratch. |
+| Output | Encoded WXF result. The kernel consumes it after the callback returns. The worker's `"BufferSize"` setting controls the capacity of each input and output buffer. |
+
+Keep all three regions disjoint. Return payloads must stay valid through enclosing callbacks and final encoding. Use scratch, borrowed input, output allocated by the worker, or persistent storage such as a string literal. For a generated string, allocate scratch for the UTF-8 bytes **and the terminating NUL**, then return `wxf_string(pointer)`. Pointers to local arrays or stack-local descriptors expire when the callback returns. The worker manages its buffers and can reclaim scratch immediately after a scalar return. Keep borrowed pointers within the current evaluation and leave deallocation to the worker.
+
+Use one of these return constructors according to where the result lives:
+
+- **Return an input array** with `wxf_array(a)` to preserve its representation and shape.
+- **Return a new or intermediate array** with `wxf_make_array(args, type, data, rank, dims)`. It copies the dimensions into scratch, so a local dimensions array is safe. It borrows the payload until the encoder copies it to output. Fill a scratch allocation directly for new data, or copy input into scratch before modifying it.
+- **Fill a final rectangular result** with `wxf_output_array(args, type, rank, dims, &data)`. Declare `data` as `void *`, assign it to the matching typed pointer, fill every element, and return the original `WxfValue` unchanged. Call this allocator only once per evaluation and only in the outermost callback. Using it in a nested callback or returning a different value aborts the worker.
+
+For a nonempty byte array, `wxf_output_array` places the payload directly in output. Wider types also take this path on a little-endian host when the payload following the variable-length WXF header is naturally aligned. Otherwise the worker uses aligned scratch and copies the payload when encoding. The direct path needs scratch for metadata, and the header and payload together must fit in the output buffer. On macOS and Linux, the kernel and worker share the output pages. On Windows, the completed result is copied into the kernel's byte buffer. Importing or slicing the result in Wolfram Language can still allocate memory.
+
+For new, nonempty rectangular results, unsigned elements return as a `NumericArray`, and signed integers and floating-point elements return as packed Wolfram lists. Empty and ragged results use ordinary Wolfram lists. An empty result loses its `NumericArray` element type.
+
+## Asynchronous evaluation
+
+`CEvaluateAsync` returns a [promise](../Misc/Promise) so the kernel can continue while C runs. Both evaluators use the current notebook by default. If a callback runs outside that evaluation context, pass the notebook explicitly.
+
+```wolfram
+With[{nb = EvaluationNotebook[]},
+  Button["Scale values",
+    Then[CEvaluateAsync[scaleAdd[{2., 4., 6.}, 0.5, 0.], "Notebook" -> nb], Print]
+  ]
+]
+```

@@ -1,0 +1,433 @@
+---
+title:  Release Notes *3.4.0*
+date: 2026-12-21
+---
+
+
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs';
+
+<Tabs items={['Windows', 'Mac','GNU/Linux', 'Docker', 'Homebrew']}>
+  <Tab value="Mac">
+    - [Apple Silicon](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-arm64-macos.dmg)
+    - [Intel](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-x64-macos.dmg)
+  </Tab>
+  <Tab value="Windows">
+    - [x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-x64-win.exe)
+  </Tab>
+  <Tab value="GNU/Linux">
+    - [DEB x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-amd64-gnulinux.deb)
+    - [DEB ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-arm64-gnulinux.deb)
+    - [AppImage x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-x86_64-gnulinux.AppImage)
+    - [AppImage ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-arm64-gnulinux.AppImage)
+    - [RPM x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-x86_64-gnulinux.rpm)
+  </Tab>
+  <Tab value="Docker">
+
+```bash
+docker run -it \
+  -v ~/wljs:"/home/wljs/WLJS Notebooks" \
+  -v ~/wljs/Licensing:/home/wljs/.WolframEngine/Licensing \
+  -v ~/wljs/tmp:/tmp \
+  -p 8000:3000 \
+  --name wljs \
+  ghcr.io/wljsteam/wljs-notebook:3.4.0
+```
+
+  </Tab>
+  <Tab value="Homebrew">
+  
+```bash  
+brew install --cask wljs-notebook
+```
+
+  </Tab>
+</Tabs>
+
+{/* add this script to the body  */}
+{/* https://cdn.jsdelivr.net/gh/WLJSTeam/web-components@latest/src/common/app.js */}
+<wljs-store json="./attachments/ae71f9bf-5273-4a23-a943-d9b315520afd.txt"></wljs-store>
+
+
+## First-class Python cells
+Put `.py` on the first line of a cell to run Python code in your notebook. You can also call Python functions directly from Wolfram Language.
+
+<Callout type="warning">
+Install Python 3 before running Python cells.
+</Callout>
+
+Try a simple calculation first.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`.py
+	
+	1+1`}</wljs-editor></WLJSWrapper>
+
+<wljs-html encoded="true">{`%3Cdiv%20class%3D%22text-sm%22%20style%3D%22font-family%3A%20%27Hasklig%27%2C%20monospace%3B%20font-size%3A%20medium%3B%20padding-left%3A%200.1rem%3B%20padding-bottom%3A%200.15rem%3B%22%3E2%3C%2Fdiv%3E`}</wljs-html>
+
+
+<Callout type="tip">
+See new examples in 'Demos/for Python users'
+</Callout>
+
+All `.py` cells share one Python session. As in JavaScript cells, you can register functions on `core` to make them available as symbols in your Wolfram session. Here, we register two NumPy functions as `SummarizeData` and `Double`.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`.py
+	
+	import numpy as np
+	def summarize(args, env):
+	    data = np.asanyarray(interpretate(args[0], env))
+	    return {'mean': data.mean(), 'doubled': data * 2}
+	
+	def double(args, env):
+	    data = np.asanyarray(interpretate(args[0], env))
+	    return data * 2;
+	    
+	core.SummarizeData = summarize    
+	core.Double = double`}</wljs-editor></WLJSWrapper>
+
+<wljs-html encoded="true">{`%3Cdiv%20class%3D%22text-sm%22%20style%3D%22font-family%3A%20%27Hasklig%27%2C%20monospace%3B%20font-size%3A%20small%3B%20white-space%3A%20pre-wrap%3B%20padding-left%3A%200.1rem%3B%20padding-bottom%3A%200.15rem%3B%22%3ENull%3C%2Fdiv%3E`}</wljs-html>
+
+Run `?SummarizeData` to inspect the new symbol in Wolfram Language.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`?SummarizeData`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(FrontEndRef["Ffa9d3ff1-af20-431d-a422-db9257e30b62"])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJpyVaphinpRnqJqYZGeiaGBum6CaaGBnppiRZGpmapxobJJkZAQCmlRYL"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+Use `PyEvaluate` to call `SummarizeData` in Python. It returns the mean of the list and a copy with each value doubled.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`PyEvaluate[SummarizeData[{-2,-1,0,1,2}]]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output" encoded="true"  >{`%3C%7C%22mean%22-%3E0.%60%2C%22doubled%22-%3E%7B-4%2C-2%2C0%2C2%2C4%7D%7C%3E`}</wljs-editor></WLJSWrapper>
+
+WLJS converts the data automatically. You can also chain calls inside `PyEvaluate`. Here, `Double` multiplies each value by two before `SummarizeData` processes the list.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`PyEvaluate[SummarizeData[{-2,-1,0,1,2} // Double]]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output" encoded="true"  >{`%3C%7C%22mean%22-%3E0.%60%2C%22doubled%22-%3E%7B-8%2C-4%2C0%2C4%2C8%7D%7C%3E`}</wljs-editor></WLJSWrapper>
+
+A small Wolfram Language interpreter runs inside Python, so intermediate results stay in Python. Only the final result returns to the Wolfram kernel. **The kernel and CPython share memory directly, without sockets or a messaging protocol.**
+
+Let’s try a larger example. NumPy generates a grid of elevations for an island, and `ListPlot3D` turns it into a 3D landscape.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true" fade="true" >{`.py
+	import numpy as np
+	
+	def island_terrain(args, env):
+	    size, seed = [interpretate(arg, env) for arg in args]
+	    rng = np.random.default_rng(seed)
+	
+	    axis = np.linspace(-1, 1, size)
+	    x, y = np.meshgrid(axis, axis)
+	
+	    # A central high point slopes down toward the sea.
+	    height = 1.0 - 1.6 * np.hypot(x, y)
+	
+	    # Long waves shape the coastline. Short waves add smaller ridges.
+	    for frequency, amplitude in [(3, 0.30), (7, 0.14), (15, 0.06), (31, 0.025)]:
+	        for _ in range(3):
+	            angle = rng.uniform(0, 2 * np.pi)
+	            phase = rng.uniform(0, 2 * np.pi)
+	            along = x * np.cos(angle) + y * np.sin(angle)
+	            height += amplitude * np.sin(frequency * along + phase) / np.sqrt(3)
+	
+	    return np.maximum(height, 0.0)
+	
+	core.IslandTerrain = island_terrain`}</wljs-editor></WLJSWrapper>
+
+<wljs-html encoded="true">{`%3Cdiv%20class%3D%22text-sm%22%20style%3D%22font-family%3A%20%27Hasklig%27%2C%20monospace%3B%20font-size%3A%20medium%3B%20padding-left%3A%200.1rem%3B%20padding-bottom%3A%200.15rem%3B%22%3ENull%3C%2Fdiv%3E`}</wljs-html>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`terr = IslandTerrain[180, 82] // PyEvaluate;
+	ListPlot3D[terr, PlotRange->Full]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(FrontEndRef["Fb31e929b-7583-42df-a1be-c56a8d49e318"])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJJxkbploaWSbpmptaGOuaGKWk6SYaJqXqJpuaJVqkmFimGhtaAACakBX0"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+### Asynchronous evaluation
+Use `PyEvaluateAsync` to let the Wolfram kernel continue working while Python generates the terrain. When Python finishes, the function passed to `Then` stores the result in `terr` and displays `Done`.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`PyEvaluateAsync[IslandTerrain[180, 382]]~Then~Function[r, terr = r; Echo["Done"]];
+	(*...do other stuff *)
+	Pause[0.5];
+	ListPlot3D[terr, PlotRange->Full]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="print" type="Output"  >{`>> "Done"`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(FrontEndRef["Fa40ead6c-21a7-4847-8202-ff64ad5dba78"])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJJ5oYpCammCXrGhkmmuuaWJiY61oYGRjppqWZmSSmmKYkJZpbAACc6RYW"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+### Speech Transcription with `mlx_whisper`
+Let's take advantage of the fact, that all modern ML built around Python ecosystem. This example uses the Python package `mlx_whisper` to transcribe a Wolfram Language Audio object
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`.sh
+	python -m pip install mlx_whisper`}</wljs-editor></WLJSWrapper>
+
+The Python cell below registers `mlxTranscribe` so Wolfram Language can call it with an audio array, a language code, and a model ID
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`.py
+	import mlx_whisper
+	
+	def mlxTranscribe(args, env):
+	  audio = interpretate(args[0], env);
+	  lang = interpretate(args[1], env);
+	  modelId = interpretate(args[2], env);
+	  
+	  return mlx_whisper.transcribe(
+	    audio,
+	    path_or_hf_repo=modelId,
+	    language=lang
+	  )
+	
+	core.mlxTranscribe = mlxTranscribe`}</wljs-editor></WLJSWrapper>
+
+<wljs-html encoded="true">{`%3Cdiv%20class%3D%22text-sm%22%20style%3D%22font-family%3A%20%27Hasklig%27%2C%20monospace%3B%20font-size%3A%20medium%3B%20padding-left%3A%200.1rem%3B%20padding-bottom%3A%200.15rem%3B%22%3ENull%3C%2Fdiv%3E`}</wljs-html>
+
+The Wolfram Language wrapper resamples the audio to 16 kHz, mixes it down to mono, and packs the samples into a `NumericArray` of type `Real32`. This preserves the `float32` format that `mlx_whisper.transcribe` expects.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`SpeechTranscribeAsync[
+	  audio_Audio, lang_:"EN", 
+	  model_:"mlx-community/whisper-large-v3-turbo"] := With[{
+	    array = NumericArray[AudioData[AudioChannelMix[
+	        AudioResample[audio, 16000], 
+	       "Mono"], "Real32"]//First, "Real32"]
+	  },
+	  
+	  mlxTranscribe[array, lang//ToLowerCase, model] // PyEvaluateAsync
+	];
+	
+	SpeechTranscribe[args__] := WaitAll[SpeechTranscribeAsync[args], 99999]`}</wljs-editor></WLJSWrapper>
+
+`SpeechTranscribeAsync` starts a transcription without waiting for it to finish. `SpeechTranscribe` waits for the result. The example below transcribes the included recording in English (`"EN"`) and displays the result with `TableView`.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`example = ExampleData[{"Audio", "MaleVoice"}];
+	
+	SpeechTranscribe[
+	  example,
+	  "EN"
+	]["text"]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`" Right then. Perfect timing."`}</wljs-editor></WLJSWrapper>
+
+## First-class C cells
+Put `.c` on the first line of a cell to define C functions that run in a separate sandboxed process.
+
+<Callout type="warning">
+You’ll need a C11-compatible compiler. We recommend Zig.
+</Callout>
+
+Define your functions in a C cell before calling them from Wolfram Language. Let’s start with `plusOne`, which adds one to an integer.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`.c
+	#include <stdlib.h>
+	
+	static WxfValue plusOne(WxfArgs *args, uint32_t argc) {
+	    if (argc != 1) abort();
+	    int64_t n = wxf_next_int(args);
+	    return wxf_int(n + 1);
+	}`}</wljs-editor></WLJSWrapper>
+
+<wljs-html encoded="true">{`%3Cdiv%20class%3D%22text-sm%22%20style%3D%22font-family%3A%20%27Hasklig%27%2C%20monospace%3B%20font-size%3A%20medium%3B%20padding-left%3A%200.1rem%3B%20padding-bottom%3A%200.15rem%3B%22%3EPID%3A%2010666%3C%2Fdiv%3E`}</wljs-html>
+
+Each time you evaluate a C cell, WLJS stops the previous C process and starts a new one. Define any functions you want to use together in the same cell.
+
+The C runtime reads each expression sequentially from memory. It decodes the head first, so your function must read the arguments in order. Here, `wxf_next_int` reads the single integer argument.
+
+Use `CEvaluate` to call `plusOne` from Wolfram Language.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`CEvaluate[plusOne[34]]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`35`}</wljs-editor></WLJSWrapper>
+
+### Working with numeric arrays
+Let’s compare C and Wolfram Language on a large numeric array. The C function `scaleAdd` multiplies each element by a scale factor and adds an offset.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`.c
+	
+	#include <stdlib.h>
+	static WxfValue scaleAdd(WxfArgs *args, uint32_t argc)
+	{
+	    if (argc != 3) abort();
+	
+	    const WxfArray *a = wxf_next_array(args);
+	    const double scale = wxf_next_real(args);
+	    const double offset = wxf_next_real(args);
+	
+	    const uint32_t n = a->count;
+	    const double *restrict src = (const double *)a->data;
+	    double *restrict dst = wxf_alloc(args, (size_t)n * sizeof(*dst));
+	
+	    for (uint32_t i = 0; i < n; ++i)
+	        dst[i] = scale * src[i] + offset;
+	
+	    return wxf_make_array(args, WXF_F64, dst, a->rank, a->dims);
+	}`}</wljs-editor></WLJSWrapper>
+
+<wljs-html encoded="true">{`%3Cdiv%20class%3D%22text-sm%22%20style%3D%22font-family%3A%20%27Hasklig%27%2C%20monospace%3B%20font-size%3A%20medium%3B%20padding-left%3A%200.1rem%3B%20padding-bottom%3A%200.15rem%3B%22%3EPID%3A%2012400%3C%2Fdiv%3E`}</wljs-html>
+
+Both versions multiply each element by `0.2` and add `0.6`. The timings below are in seconds, with C first and Wolfram Language second.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`array = RandomReal[{-1,1}, 1024 1024  5];
+	
+	Module[{time = AbsoluteTime[]},
+	  Then[CEvaluateAsync[scaleAdd[array, 0.2, 0.6]], Function[result,
+	    cResult = result;
+	    time = AbsoluteTime[] - time;
+	  ]];
+	  Pause[1];
+	  time 
+	]
+	
+	Module[{time = AbsoluteTime[]},
+	  wlResult = array 0.2 + 0.6;
+	  time = AbsoluteTime[] - time;
+	  time 
+	]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output" encoded="true"  >{`0.036302%605.011475545943563`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output" encoded="true"  >{`0.009492%604.428902723041275`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`cResult - wlResult // MinMax `}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output" encoded="true"  >{`%7B-1.1102230246251565%60%2A%5E-16%2C1.1102230246251565%60%2A%5E-16%7D`}</wljs-editor></WLJSWrapper>
+
+In this run, Wolfram Language was slightly faster. For simple operations like this one, the overhead of calling C can outweigh any speedup.
+
+### DOOM fire effect
+The classic DOOM fire effect can be slow in Wolfram Language. Here, C computes each frame by spreading heat upward from the bottom row of pixels.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`.c
+	#include <stdlib.h>
+	
+	static uint32_t fire_rng = 12345u; /* Nonzero seed. */
+	
+	static inline uint32_t fire_random(void)
+	{
+	    uint32_t x = fire_rng;
+	    x ^= x << 13;
+	    x ^= x >> 17;
+	    x ^= x << 5;
+	    return fire_rng = x;
+	}
+	
+	static int clip(int value, int low, int high)
+	{
+	    return value < low ? low : (value > high ? high : value);
+	}
+	
+	void propagate_fire(int height, int width, int max, uint8_t *grid)
+	{
+	    for (int y = height - 2; y >= 0; --y) {
+	        for (int x = 0; x < width; ++x) {
+	            int r = (int)(fire_random() & 3u);
+	            int destination_x = clip(x - r + 2, 0, width - 1);
+	
+	            grid[y*width + destination_x] =
+	                clip(grid[(y + 1)*width + x] - (r & 1), 0, max);
+	        }
+	    }
+	}
+	
+	static WxfValue propagateFire(WxfArgs *args, uint32_t argc) {
+	    int width = wxf_next_int(args);
+	    int height = wxf_next_int(args);
+	    int maximum = wxf_next_int(args);
+	    const WxfArray *a = wxf_next_array(args);
+	
+	    void *payload;
+	    //direct access bypassing encoders
+	    WxfValue result = wxf_output_array(args, WXF_U8, a->rank, a->dims, &payload);
+	    uint8_t *grid = payload;
+	    wxf_array_copy_native(a, grid);
+	    propagate_fire((int)height, (int)width, (int)maximum, grid);
+	    return result;
+	}`}</wljs-editor></WLJSWrapper>
+
+<wljs-html encoded="true">{`%3Cdiv%20class%3D%22text-sm%22%20style%3D%22font-family%3A%20%27Hasklig%27%2C%20monospace%3B%20font-size%3A%20medium%3B%20padding-left%3A%200.1rem%3B%20padding-bottom%3A%200.15rem%3B%22%3EPID%3A%2010909%3C%2Fdiv%3E`}</wljs-html>
+
+Run the next cell to start the animation. Click **Ignite** to heat the bottom row or **Extinguish** to let the flames die out.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`width = 900;
+	height = 300;
+	
+	fire = overwrite = NumericArray[
+	  Table[0, {y, height}, {x, width}],
+	  "Byte"
+	];
+	
+	Image[fire//Offload, "Byte", Epilog->EventHandler[
+	 AnimationFrameListener[fire//Offload], 
+	 Function[Null,
+	  CEvaluateAsync[propagateFire[width, height, 255, fire]]~Then~
+	  Function[result, 
+	    fire = If[overwrite=!=Null, overwrite, result];
+	    overwrite = Null;
+	  ]]
+	 ]
+	]
+	
+	Row[{Button["Ignite", 
+	 overwrite = NumericArray[
+	  Table[If[y == height, 255, fire[[y,x]]], {y, height}, {x, width}],
+	  "Byte"
+	 ];
+	], Button["Extinguish", 
+	 overwrite = NumericArray[
+	  Table[If[y == height, 0, fire[[y,x]]], {y, height}, {x, width}],
+	  "Byte"
+	 ];
+	]}]`}</wljs-editor></WLJSWrapper>
+
+## Four ways to evaluate the same expression
+In WLJS 3.4.0, you can evaluate `1 + 1` in the Wolfram kernel, in the notebook front end, in Python, or in C. The four lines below run in that order, and each returns `2`.
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`1+1
+	FrontEvaluate[1+1]
+	PyEvaluate[1+1]
+	CEvaluate[1+1]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`2`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`2`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`2`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`2`}</wljs-editor></WLJSWrapper>
+
+Former `FrontFetch`, `FrontFetchAsync` now are an aliases for `FrontEvaluate` and `FrontEvaluateAsync`. Please, use the last two in the future.
+
+### Separate sessions
+Python and C workers are separate for each notebook (independent processes) like `FrontSubmit` can execute expressions on individual windows. By the default it takes `EvaluationNotebook` and `CurrentWindow` from the evaluation context. But in the case of its loss you can provide it explicitly
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`w = CurrentWindow[];
+	n = EvaluationNotebook[];
+	
+	Button["Eval JS", FrontEvaluateAsync["Hey", "Window"->w]~Then~Print]
+	Button["Eval Py", PyEvaluateAsync["Hey", "Notebook"->n]~Then~Print]`}</wljs-editor></WLJSWrapper>
+
+## Stability improvements
+Again we optimized how the evaluation kernel talks to the master kernel (server). It should potentially reduce crashes on saving notebooks, when a large payload is piped. __The memory consumption was reduced by 4__. We also increased the speed of a WSTP (MathLink?) buffer drainage to avoid possible overflows.
+
+## New MCP tools
+You can ask your agent to "look" at any cell in the notebook. A new tool `render_cell(Id, maxWIdth)` will capture a screenshot and provide it as the output to your model. 
+
+## Better diagnostic messages
+If something went wrong at the runtime you will see a little __clickable__ icon. For example:
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`Graphics[{Aboba[-3]}]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(Graphics[{Aboba[-3]}])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRAeB5BwL0osyMhMLkbI+2QWl0B4rEDCMSk/KTHz7////wHvFBFO"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+## Use mouse wheel to adjust ranges
+We added support for the mouse wheel control on `InputRange` number input field
+
+> Just click on the number window with your mouse
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`InputRange[0,1,0.1, "MouseWheelRate"->Automatic]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(EventObject[<|"Id" -> "cb81b2f4-29a9-4466-963e-1d1c346be03e", "Initial" -> 0.5, "View" -> "F3a9494ab-766c-4866-b235-a527903573d4"|>])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJGydamliaJCbpmpuZJeuaWJiZ6SYZGZvqJpoamVsaGJuaG6eYAACO2xUH"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+You can specify the rate too:
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`InputRange[0,1,0.1, "MouseWheelRate"->10]`}</wljs-editor></WLJSWrapper>
+
+<WLJSWrapper><wljs-editor display="codemirror" type="Output"  >{`(*VB[*)(EventObject[<|"Id" -> "ce603c9c-0098-4ffa-a6b0-00cbebdc0035", "Initial" -> 0.5, "View" -> "F41c4e71a-8faa-43a7-ad67-d6c47bda0615"|>])(*,*)(*"1:eJxTTMoPSmNkYGAoZgESHvk5KRCeEJBwK8rPK3HNS3GtSE0uLUlMykkNVgUJmxgmm6SaGybqWqQlJuqaGCea6yammJnrppglm5gnpSQamBmaAgCiVRZA"*)(*]VB*)`}</wljs-editor></WLJSWrapper>
+
+## Fixed compatibility with WL < 15.0
+We tested and fixed a few bugs related to older versions of WL down to `14.1`

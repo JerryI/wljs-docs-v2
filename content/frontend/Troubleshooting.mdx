@@ -125,7 +125,9 @@ No. Jupyter notebook import is not currently supported. If it is important to yo
 
 ### How do I run Python from WLJS?
 
-Yes. Use Wolfram Language `ExternalEvaluate` to run Python and return its result, for example `ExternalEvaluate["Python", "1 + 1"]`. See [using Python from notebook code](./Advanced/Notebook-Operations#cells-as-data-storage).
+Put `.py` on the first line of an input cell and write Python on the lines below. Python cells in the same notebook share variables and imports. To call a Python function from Wolfram Language, register it on `core` in a Python cell and use `PyEvaluate` or `PyEvaluateAsync`. See [Python cells](./Cell-types/Python).
+
+For scripts evaluated with Wolfram Language's `ExternalEvaluate`, see [using cells to store Python source](./Advanced/Notebook-Operations#cells-as-data-storage).
 
 ### Is Wolfram|Alpha available for natural-language input?
 

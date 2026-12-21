@@ -32,13 +32,13 @@ core.totalSum = async (args, env) => {
 
 Since WLJS Notebook 3.3.0, symbols defined on `core` in `.js` or `.mjs` cells are automatically added to Wolfram Language autocomplete. They also receive a `::usage` message in the kernel; see [frontend symbol autocomplete](../../Cell-types/Javascript#frontend-symbol-autocomplete).
 
-To evaluate it directly from the Wolfram Kernel and get the result back, use [FrontFetch](./../../Frontend-IO/FrontFetch):
+To evaluate it directly from the Wolfram Kernel and get the result back, use [FrontEvaluate](./../../Frontend-IO/FrontEvaluate):
 
 ```wolfram
-totalSum[{1,2,3,4,5}] // FrontFetch
+totalSum[{1,2,3,4,5}] // FrontEvaluate
 ```
 
-<Callout>`FrontFetch` is a blocking function. Use `FrontFetchAsync` in buttons, timers, or asynchronous functions.</Callout>
+<Callout>`FrontEvaluate` is a blocking function. Use `FrontEvaluateAsync` in buttons, timers, or asynchronous functions.</Callout>
 
 Since [Alert](./../../Interpreter/Alert) is also a frontend symbol, we can chain it with our `totalSum` to display the result in a popup box. In this case, we don't need to fetch the result; instead, we use:
 
@@ -114,7 +114,7 @@ When a symbol is evaluated, the runtime does not create or store its state—fol
 <Card>
 
 - A frontend symbol is an asynchronous JavaScript function with 2 arguments
-- A frontend symbol should return either nothing or a normal JavaScript expression: string, number, array, or object. It can also return a function only if the result is used by the parent frontend symbol, but not by the Wolfram Kernel via `FrontFetch`
+- A frontend symbol should return either nothing or a normal JavaScript expression: string, number, array, or object. It can also return a function only if the result is used by the parent frontend symbol, but not by the Wolfram Kernel via `FrontEvaluate`
 - Passed arguments must be evaluated using the `window.interpretate` function
 - The starting frontend context is always `core`; you can then diverge the evaluation to any other context
 
@@ -712,7 +712,7 @@ This method is widely used for entire `Graphics`, `Image`, `Graphics3D` expressi
 
 </Cards>
 
-An additional to interact with Wolfram Kernel besides `ViewBox`, `FrontSubmit` or `FrontFetch` is to use event-based IO interface exposed globally as:
+An additional to interact with Wolfram Kernel besides `ViewBox`, `FrontSubmit` or `FrontEvaluate` is to use event-based IO interface exposed globally as:
 
 ```js
 server.kernel.io

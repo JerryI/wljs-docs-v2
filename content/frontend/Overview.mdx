@@ -368,6 +368,8 @@ Write directly to a file
 
 If __nothing matches the pattern in the first line__, it will assume Wolfram Language input.
 
+Use `.py` to run Python in a session shared by the notebook's Python cells. Use `.c` to compile functions that run in a separate process. Both cell types let you call those functions from Wolfram Language. See [Python cells](./Cell-types/Python) and [C cells](./Cell-types/C).
+
 After typing, press <kbd>Shift-Enter</kbd> or <kbd>Ctrl/⌘-Enter</kbd> to make the magic happen.
 
 The output cells are results of evaluation. They can be many things: markdown rendered content, a slide of a presentation, a DOM element returned by Javascript cell or a Mermaid diagram:
@@ -404,6 +406,8 @@ gantt
 <Callout type="info">
 You can mutate Wolfram output cells to new input cells by editing them.
 </Callout>
+
+If a warning icon (⚠️) appears in an output cell, click it to read the front end's error message. For example, an unrecognized symbol inside `Graphics` can trigger the icon where the graphic would normally appear.
 
 
 ### Cell group properties

@@ -29474,7 +29474,7 @@ const transferFiles = async (list, ev, view, handler) => {
 
     if (list.length == 0) return;
 
-    if (handler.pasteTypeAsk) {
+    if (handler.pasteTypeAsk && window.electronAPI) {
       const ch = await handler.pasteTypeAsk(view, ['Import a file', 'Import a path', 'Insert a path']);
       switch (ch) {
         case 2:
@@ -29486,9 +29486,7 @@ const transferFiles = async (list, ev, view, handler) => {
       }
     }
 
-    // Event channels are keyed by strings on the Wolfram side. The legacy
-    // transport stringified this value implicitly, whereas WXF preserves a
-    // JavaScript number and leaves the follow-up File/Chunk events unmatched.
+    // Event channels are keyed by strings on the Wolfram side.
     const id = String(new Date().valueOf());
     let count = 0;
 
@@ -33308,9 +33306,10 @@ const errBox$1 = (span, self, err) => {
 const errText = String(err);
         //span.style.color = "rgb(255, 85, 85)";
         //span.style.background = "rgba(255, 179, 179, 0.2)";
-        span.classList.add('px-2', 'py-1', 'rounded-md', 'text-xs');
-        span.innerText = '···';
+        span.classList.add('px-2', 'py-1', 'rounded-md', 'cursor-pointer', 'wljs-card');
+        span.innerText = '⚠️';
         span.title = errText; 
+        span.addEventListener('click', ()=>interpretate.alert(errText));
         console.error(err);
 };
 
@@ -33602,10 +33601,10 @@ function semanticSnippet() {
         }; const errText = String(err);
         //span.style.color = "rgb(255, 85, 85)";
         //span.style.background = "rgba(255, 179, 179, 0.2)";
-        span.classList.add('px-2', 'py-1', 'rounded-md', 'text-xs');
-        span.innerText = '···';
+        span.classList.add('px-2', 'py-1', 'rounded-md', 'cursor-pointer', 'wljs-card');
+        span.innerText = '⚠️';
         span.title = errText; 
-        console.error(err);
+        span.addEventListener('click', ()=>interpretate.alert(errText));
     };
 
 let EditorWidget$1 = class EditorWidget {
@@ -35738,6 +35737,7 @@ class CodeMirrorCell {
   window.SupportedCells['codemirror'] = {
     view: CodeMirrorCell,
     context: {
+      StreamLanguage,
       EditorAutocomplete: EditorAutocomplete,
       javascriptLanguage: javascriptLanguage,
       javascript: javascript,
