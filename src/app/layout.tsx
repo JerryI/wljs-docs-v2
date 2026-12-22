@@ -20,13 +20,14 @@ export const metadata: Metadata = {
   applicationName: 'WLJS Notebook',
   title: {
     default: 'WLJS Notebook',
-    template: '%s | WLJS Notebook',
+    template: '%s',
   },
-  description: 'Build interactive research notebooks and scientific apps with Wolfram Language using an open-source, local-first, Git-friendly frontend.',
+  description: 'Build interactive research notebooks and scientific apps with Wolfram Language, Python, Javascript and C using an open-source, local-first, Git-friendly frontend.',
   keywords: [
     'Wolfram Language',
     'Wolfram Engine',
     'computational notebook',
+    'Python sandbox',
     'scientific computing',
     'interactive visualization',
     'Mathematica frontend',
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'WLJS Notebook',
     title: 'WLJS Notebook',
-    description: 'Build interactive research notebooks and scientific apps with Wolfram Language.',
+    description: 'Build interactive research notebooks and scientific apps with Wolfram Language, Python, Javascript and C.',
     images: [{
       url: '/wljs-notebook-preview.png',
       width: 5692,
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'WLJS Notebook',
-    description: 'Build interactive research notebooks and scientific apps with Wolfram Language.',
+    description: 'Build interactive research notebooks and scientific apps with Wolfram Language, Python, Javascript and C.',
     images: [{
       url: '/wljs-notebook-preview.png',
       alt: 'WLJS Notebook with typeset equations, interactive controls, 3D plots, and graphs',

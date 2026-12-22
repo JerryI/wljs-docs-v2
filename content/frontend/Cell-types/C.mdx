@@ -3,7 +3,24 @@ title: C
 description: Compile C functions in a notebook cell and call them from Wolfram Language with CEvaluate and CEvaluateAsync.
 ---
 
-Put `.c` on the first line of an input cell. WLJS needs a C11-compatible compiler such as Zig. Evaluate this cell to compile the function and start a worker process. The output shows its process ID.
+## Start a worker
+
+C cells require a C11-compatible compiler such as Zig. Put `.c` on the first line of an input cell and evaluate it. WLJS compiles the cell, starts a worker process, and calls the optional `setup` function once at startup.
+
+```c
+.c
+#include <stdio.h>
+
+void setup(void) {
+    puts("Hello World");
+}
+```
+
+The cell displays `Hello World` followed by the worker's process ID. Each notebook has one active C worker. Successfully evaluating another C cell starts a fresh worker, so keep functions that share state in the same cell. Global and static variables retain their values between calls until the worker is replaced.
+
+## Pass an integer from Wolfram Language to C
+
+Evaluate the following C cell to define `plusOne`. WLJS supplies `main` and the Wolfram Exchange Format (WXF) declarations. The callback checks that it received one argument, reads a signed integer with `wxf_next_int`, and returns the incremented value with `wxf_int`.
 
 ```c
 .c
@@ -20,35 +37,18 @@ static WxfValue plusOne(WxfArgs *args, uint32_t argc) {
 Call the function by name from a Wolfram Language cell in the same notebook.
 
 ```wolfram
-CEvaluate[plusOne[34]]
-(* 35 *)
+CEvaluate[plusOne[144]]
+(* 145 *)
+
+CEvaluate[plusOne[plusOne[144]]]
+(* 146 *)
 ```
 
-Each notebook has its own C worker. Successfully evaluating a `.c` cell replaces that notebook's previous worker, so put functions you need together in the same cell.
+`CEvaluate` sends the expression to the worker. In the nested call, the outer callback reads its argument, which runs the inner `plusOne` and supplies `145`. Only the final result, `146`, returns to Wolfram Language.
 
-## Read arguments and return values
+## Transform a packed array
 
-C cell callbacks use the following signature. `argc` gives the argument count, and `args` points to the sequence of Wolfram Expression Format (WXF) arguments.
-
-```c
-static WxfValue my_function(WxfArgs *args, uint32_t argc);
-```
-
-Check `argc` before reading. Each reader consumes one argument, evaluating a nested registered call if necessary. Read successive arguments in separate statements. C can evaluate the two reads in `combine(wxf_next_int(args), wxf_next_int(args))` in either order. The worker skips unread arguments without invoking their nested callbacks.
-
-### Wolfram arguments, C values, and return constructors
-
-| WL argument | C reader | C value | Return constructor |
-| --- | --- | --- | --- |
-| Integer in signed 64-bit range | `wxf_next_int(args)` | `int64_t` | `wxf_int(value)` |
-| Machine real, e.g. `2.0` | `wxf_next_real(args)` | `double` | `wxf_real(value)` |
-| String | `wxf_next_string(args)` | `const char *`, NUL-terminated UTF-8 | `wxf_string(pointer)` |
-| Packed array, supported `NumericArray`, or numeric list | `wxf_next_array(args)` | `const WxfArray *` | `wxf_array(array)`, `wxf_make_array(...)`, or `wxf_output_array(...)` |
-| Any supported value | `wxf_next(args)` | `WxfValue` | Return the value directly |
-
-The default checked worker requires the type expected by each reader. For example, pass `2.0` to `wxf_next_real`. To accept several types, read a `WxfValue` with `wxf_next(args)` and switch on `value.kind`. The cases `WXF_INT`, `WXF_REAL`, `WXF_STRING`, and `WXF_ARRAY` select `value.as.integer`, `value.as.real`, `value.as.string`, and `value.as.array`, respectively.
-
-This callback accepts a rectangular array of 32- or 64-bit reals, followed by a scale and an offset. It returns 64-bit reals with the input dimensions.
+Evaluate this C cell to define `scaleAdd`. It accepts a rectangular array of 32- or 64-bit reals, followed by a scale and an offset. It returns 64-bit reals with the input dimensions.
 
 ```c
 .c
@@ -76,6 +76,28 @@ CEvaluate[scaleAdd[data, 2.0, 0.5]]
 ```
 
 The cell registers `scaleAdd` automatically. If you supply your own `WxfBinding` table, match each head's full Wolfram context and name. Leave the head undefined in Wolfram Language so the kernel passes the expression to C. In `CEvaluate[scaleAdd[scaleAdd[data, 2., 0.], 1., 0.5]]`, the outer callback's `wxf_next_array` reads the result of the inner call.
+
+## Read arguments and return values
+
+C cell callbacks use the following signature. `argc` gives the argument count, and `args` points to the sequence of WXF arguments.
+
+```c
+static WxfValue my_function(WxfArgs *args, uint32_t argc);
+```
+
+Check `argc` before reading. Each reader consumes one argument, evaluating a nested registered call if necessary. Read successive arguments in separate statements. C can evaluate the two reads in `combine(wxf_next_int(args), wxf_next_int(args))` in either order. The worker skips unread arguments without invoking their nested callbacks.
+
+### Wolfram arguments, C values, and return constructors
+
+| WL argument | C reader | C value | Return constructor |
+| --- | --- | --- | --- |
+| Integer in signed 64-bit range | `wxf_next_int(args)` | `int64_t` | `wxf_int(value)` |
+| Machine real, e.g. `2.0` | `wxf_next_real(args)` | `double` | `wxf_real(value)` |
+| String | `wxf_next_string(args)` | `const char *`, NUL-terminated UTF-8 | `wxf_string(pointer)` |
+| Packed array, supported `NumericArray`, or numeric list | `wxf_next_array(args)` | `const WxfArray *` | `wxf_array(array)`, `wxf_make_array(...)`, or `wxf_output_array(...)` |
+| Any supported value | `wxf_next(args)` | `WxfValue` | Return the value directly |
+
+The default checked worker requires the type expected by each reader. For example, pass `2.0` to `wxf_next_real`. To accept several types, read a `WxfValue` with `wxf_next(args)` and switch on `value.kind`. The cases `WXF_INT`, `WXF_REAL`, `WXF_STRING`, and `WXF_ARRAY` select `value.as.integer`, `value.as.real`, `value.as.string`, and `value.as.array`, respectively.
 
 ### Reading arrays
 

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Card, Cards } from 'fumadocs-ui/components/card';
 
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
-import { Code2, Coffee, Lightbulb, Zap, Download, Package, Terminal, Bot, GitBranch, MessageCircle, MessagesSquare, Send, Youtube, ArrowRight, GitPullRequest, SlidersHorizontal } from 'lucide-react';
+import { Code2, Coffee, Lightbulb, Zap, Download, Package, Terminal, Bot, GitBranch, MessageCircle, MessagesSquare, Send, Youtube, ArrowRight, GitPullRequest, SlidersHorizontal, ChartScatter, Cpu } from 'lucide-react';
 import { AnimationController, type AnimationConfig } from './AnimationController';
 
 
@@ -341,7 +341,7 @@ export default function HomePage() {
           WLJS Notebook
         </h1>
         <p className="text-xl sm:text-2xl text-fd-muted-foreground mb-4 max-w-2xl font-medium">
-          Build interactive research notebooks and scientific tools with Wolfram Language
+          Build interactive research notebooks and scientific tools with Wolfram Language, Javascript, Python and C
         </p>
         <p className="text-base sm:text-lg text-fd-muted-foreground/80 mb-8 max-w-xl">
           True 2D typeset input, live interactivity, local-first, Git-friendly, and powered by Wolfram Engine or Wolfram Kernel
@@ -474,6 +474,20 @@ export default function HomePage() {
             title="JavaScript sandbox"
             description="First-class support for JavaScript cells with a dedicated communication channel to the Wolfram kernel. Use web libraries to enhance your visualizations."
             href="https://wljs.io/frontend/Cell-types/Javascript"
+          />
+
+          <Card
+            icon={<ChartScatter />}
+            title="Python cells"
+            description="Use .py cells to share variables and imports across a notebook. Call a Python function from Wolfram Language with PyEvaluate and plot the NumPy array it returns."
+            href="https://wljs.io/frontend/Cell-types/Python"
+          />
+
+          <Card
+            icon={<Cpu />}
+            title="C cells"
+            description="Compile a C function in a .c cell and call it from Wolfram Language with CEvaluate. Use CEvaluateAsync to process an array while the kernel continues working."
+            href="https://wljs.io/frontend/Cell-types/C"
           />
 
           <Card
