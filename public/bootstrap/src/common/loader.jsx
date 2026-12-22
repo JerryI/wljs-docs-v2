@@ -32,6 +32,7 @@ const ESM_URLS_IN_ORDER = [
 	"wljs-editor\/src\/misc.js",
 	"wljs-sharedlib-d3\/dist\/kernel.js",
 	"wljs-sharedlib-three\/dist\/kernel.js",
+	"wljs-magic-support\/src\/kernel.js",
 	"wljs-graphics3d-threejs\/dist\/kernel.js",
 	"wljs-html-support\/src\/kernel.js",
 	"wljs-js-support\/src\/kernel.js",

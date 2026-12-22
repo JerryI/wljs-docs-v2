@@ -7,7 +7,7 @@ description: Learn how WLJS Notebook combines Wolfram Language, JavaScript, inte
 
 ## The notebook interface
 
-The notebook interface (or IDE) combines live code in Wolfram, JavaScript, and other languages. We provide GUI building blocks for user input/output, a subset of LaTeX for equations, Markdown for narrative text, and data-driven presentations.
+The notebook interface (or IDE) combines live code in Wolfram, JavaScript, and other languages like Python, C, HTML. We provide GUI building blocks for user input/output, a subset of LaTeX for equations, Markdown for narrative text, and data-driven presentations.
 
 <div className='relative group'>
 <div className="absolute -inset-0.5 bg-gradient-to-r from-fd-primary/50 to-purple-500/50 rounded-lg blur blur-3xl opacity-5 group-hover:opacity-10 transition duration-500" />
@@ -346,6 +346,11 @@ Here is a text note`}</wljs-editor>
 return 1+1;`}</wljs-editor>
  </WLJSWrapper> 
 
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor display="codemirror" type="Input"  >{`.py
+1+1`}</wljs-editor>
+ </WLJSWrapper> 
 
 <WLJSWrapper>
 <div className="code-input"/>
@@ -368,7 +373,7 @@ Write directly to a file
 
 If __nothing matches the pattern in the first line__, it will assume Wolfram Language input.
 
-Use `.py` to run Python in a session shared by the notebook's Python cells. Use `.c` to compile functions that run in a separate process. Both cell types let you call those functions from Wolfram Language. See [Python cells](./Cell-types/Python) and [C cells](./Cell-types/C).
+Use `.py` to run Python in a session shared by the notebook's Python cells. You can also use your favorite tools like `matplotlib` with explicit `display(fig)`.  Use `.c` to compile functions that run in a separate process. Both cell types let you call those functions from Wolfram Language. See [Python cells](./Cell-types/Python) and [C cells](./Cell-types/C). To run OS's terminal commands use `.sh` header.
 
 After typing, press <kbd>Shift-Enter</kbd> or <kbd>Ctrl/⌘-Enter</kbd> to make the magic happen.
 

@@ -1,5 +1,5 @@
 ---
-title:  Release Notes *3.4.0*
+title:  Release Notes *3.4.1*
 date: 2026-12-21
 ---
 
@@ -8,18 +8,18 @@ import { Tabs, Tab } from 'fumadocs-ui/components/tabs';
 
 <Tabs items={['Windows', 'Mac','GNU/Linux', 'Docker', 'Homebrew']}>
   <Tab value="Mac">
-    - [Apple Silicon](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-arm64-macos.dmg)
-    - [Intel](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-x64-macos.dmg)
+    - [Apple Silicon](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.1/wljs-notebook-3.4.1-arm64-macos.dmg)
+    - [Intel](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.1/wljs-notebook-3.4.1-x64-macos.dmg)
   </Tab>
   <Tab value="Windows">
-    - [x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-x64-win.exe)
+    - [x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.1/wljs-notebook-3.4.1-x64-win.exe)
   </Tab>
   <Tab value="GNU/Linux">
-    - [DEB x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-amd64-gnulinux.deb)
-    - [DEB ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-arm64-gnulinux.deb)
-    - [AppImage x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-x86_64-gnulinux.AppImage)
-    - [AppImage ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-arm64-gnulinux.AppImage)
-    - [RPM x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.0/wljs-notebook-3.4.0-x86_64-gnulinux.rpm)
+    - [DEB x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.1/wljs-notebook-3.4.1-amd64-gnulinux.deb)
+    - [DEB ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.1/wljs-notebook-3.4.1-arm64-gnulinux.deb)
+    - [AppImage x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.1/wljs-notebook-3.4.1-x86_64-gnulinux.AppImage)
+    - [AppImage ARM64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.1/wljs-notebook-3.4.1-arm64-gnulinux.AppImage)
+    - [RPM x86/64](https://github.com/WLJSTeam/wljs-notebook/releases/download/v3.4.1/wljs-notebook-3.4.1-x86_64-gnulinux.rpm)
   </Tab>
   <Tab value="Docker">
 
@@ -30,7 +30,7 @@ docker run -it \
   -v ~/wljs/tmp:/tmp \
   -p 8000:3000 \
   --name wljs \
-  ghcr.io/wljsteam/wljs-notebook:3.4.0
+  ghcr.io/wljsteam/wljs-notebook:3.4.1
 ```
 
   </Tab>
@@ -63,6 +63,31 @@ Try a simple calculation first.
 
 <wljs-html encoded="true">{`%3Cdiv%20class%3D%22text-sm%22%20style%3D%22font-family%3A%20%27Hasklig%27%2C%20monospace%3B%20font-size%3A%20medium%3B%20padding-left%3A%200.1rem%3B%20padding-bottom%3A%200.15rem%3B%22%3E2%3C%2Fdiv%3E`}</wljs-html>
 
+It is out of the question, you can use your favorite plotting tools too as usual. `display` feature is supported too:
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.py
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Data for plotting
+t = np.arange(0.0, 2.0, 0.01)
+s = 1 + np.sin(2 * np.pi * t)
+
+fig, ax = plt.subplots()
+ax.plot(t, s)
+
+ax.set(xlabel='time (s)', ylabel='voltage (mV)',
+       title='About as simple as it gets, folks')
+ax.grid()
+
+display(fig);
+`}</wljs-editor></WLJSWrapper>
+
+<div className="invertColor" style={{maxWidth:"450px"}}>
+![](./attachments/plt.png)
+</div>
 
 <Callout type="tip">
 See new examples in 'Demos/for Python users'
@@ -375,7 +400,7 @@ Run the next cell to start the animation. Click **Ignite** to heat the bottom ro
 	]}]`}</wljs-editor></WLJSWrapper>
 
 ## Four ways to evaluate the same expression
-In WLJS 3.4.0, you can evaluate `1 + 1` in the Wolfram kernel, in the notebook front end, in Python, or in C. The four lines below run in that order, and each returns `2`.
+In WLJS 3.4.1, you can evaluate `1 + 1` in the Wolfram kernel, in the notebook front end, in Python, or in C. The four lines below run in that order, and each returns `2`.
 
 <WLJSWrapper><wljs-editor display="codemirror" type="Input" editable="true"  >{`1+1
 	FrontEvaluate[1+1]

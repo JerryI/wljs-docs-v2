@@ -19,7 +19,7 @@ greet("Jill")
 
 The cell prints `Hello Jack` and `Hello Jill` on separate lines. Each notebook has its own Python session. Functions, variables, and imports remain available in later `.py` cells in that notebook.
 
-It is out of the question, you can use your favorite plotting tools too as usual:
+It is out of the question, you can use your favorite plotting tools too as usual. `display` feature is supported too:
 
 <WLJSWrapper>
 <div className="code-input"/>
@@ -38,8 +38,13 @@ ax.set(xlabel='time (s)', ylabel='voltage (mV)',
        title='About as simple as it gets, folks')
 ax.grid()
 
-plt.show()
+display(fig);
 `}</wljs-editor></WLJSWrapper>
+
+<div className="invertColor" style={{maxWidth:"450px"}}>
+![](./imgs/plt.png)
+</div>
+
 
 ## Estimate π in Python
 
