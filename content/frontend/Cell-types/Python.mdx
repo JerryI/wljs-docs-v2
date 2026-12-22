@@ -7,23 +7,47 @@ description: Run Python cells, share variables between cells, and call Python fu
 
 Install 64-bit CPython 3.9 or later. Put `.py` on the first line of an input cell and evaluate it. A Python cell displays printed output and the value of its last expression.
 
-```python
-.py
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.py
 def greet(name):
     print("Hello", name)
 
 greet("Jack")
 greet("Jill")
-```
+`}</wljs-editor></WLJSWrapper>
 
 The cell prints `Hello Jack` and `Hello Jill` on separate lines. Each notebook has its own Python session. Functions, variables, and imports remain available in later `.py` cells in that notebook.
+
+It is out of the question, you can use your favorite plotting tools too as usual:
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.py
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Data for plotting
+t = np.arange(0.0, 2.0, 0.01)
+s = 1 + np.sin(2 * np.pi * t)
+
+fig, ax = plt.subplots()
+ax.plot(t, s)
+
+ax.set(xlabel='time (s)', ylabel='voltage (mV)',
+       title='About as simple as it gets, folks')
+ax.grid()
+
+plt.show()
+`}</wljs-editor></WLJSWrapper>
 
 ## Estimate π in Python
 
 Sample points in the unit square and group them by whether they fall inside the quarter circle of radius one. The fraction inside estimates the area of the quarter circle, π/4.
 
-```python
-.py
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.py
 import random
 
 rng = random.Random(42)
@@ -38,7 +62,7 @@ for _ in range(1000):
         outside.append([x, y])
 
 4 * len(inside) / (len(inside) + len(outside))
-```
+`}</wljs-editor></WLJSWrapper>
 
 With the seed above, 782 of the 1,000 points fall inside the quarter circle, giving an estimate of `3.128`. Both lists stay in the Python session for the next cell.
 
@@ -48,13 +72,14 @@ With the seed above, 782 of the 1,000 points fall inside the quarter circle, giv
 
 In a new Python cell, register a function on `core` to make the two lists available under the Wolfram symbol `getPyData`. The handler takes `args` and `env` even though this call needs no arguments.
 
-```python
-.py
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.py
 def get_points(args, env):
     return [inside, outside]
 
 core.getPyData = get_points
-```
+`}</wljs-editor></WLJSWrapper>
 
 In a Wolfram Language cell, evaluate `?getPyData` to inspect the registered symbol. Use `PyEvaluate` to retrieve the two lists and plot them as separate series.
 
@@ -66,8 +91,9 @@ ListPlot[PyEvaluate[getPyData[]], AspectRatio -> 1]
 
 To send data in the other direction, pass an argument to the registered symbol. Inside the handler, `interpretate(args[0], env)` evaluates the first argument. Here NumPy doubles a list of numbers and computes its mean.
 
-```python
-.py
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.py
 import numpy as np
 
 def double_values(args, env):
@@ -80,7 +106,7 @@ def summarize(args, env):
 
 core.DoubleValues = double_values
 core.SummarizeData = summarize
-```
+`}</wljs-editor></WLJSWrapper>
 
 The Python dictionary returns as a Wolfram association. Use a nested call to double the input before computing the summary.
 
