@@ -140,6 +140,51 @@ With[{nb = EvaluationNotebook[]},
 
 The button prints the number of points inside and outside the quarter circle, in that order.
 
+## Send events to the Wolfram kernel
+
+Use the global `kernel.io` in a `.py` cell to report progress or signal that work is ready. Register the handlers in a Wolfram Language cell first.
+
+```wolfram
+EventHandler["job-status", Print];
+EventHandler["job-progress", {"batch" -> Print}];
+```
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.py
+kernel.io.fire("job-status", "started")
+kernel.io.fire("job-progress", {"completed": 3}, "batch")
+kernel.io.poke("job-status")
+`}</wljs-editor></WLJSWrapper>
+
+The handlers receive `"started"`, the association `<|"completed" -> 3|>`, and `True`, in order. Events can arrive while the Python cell is still running.
+
+- `kernel.io.fire(id, payload)` calls `EventFire[id, payload]`.
+- `kernel.io.fire(id, payload, topic)` calls `EventFire[id, topic, payload]`.
+- `kernel.io.poke(id)` is shorthand for `kernel.io.fire(id, True)`.
+
+Use strings for the event ID and topic. Payloads follow the same [type conversions as Python return values](#python-return-value--wolfram-result). See [Events](../Misc/Events) for more about registering handlers.
+
+For example:
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.py
+import threading
+import time
+from datetime import datetime
+
+# Create a timer for 5 seconds
+timer = threading.Timer(5.0, lambda: kernel.io.fire("pyTimer", datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
+timer.start()
+`}</wljs-editor></WLJSWrapper>
+
+then on WL side we subscribe to it
+
+```
+EventHandler["pyTimer", Print];
+```
+
 ## Type conversions
 
 These tables apply when a registered Python handler receives arguments from `PyEvaluate` or `PyEvaluateAsync` and returns a value to Wolfram Language.

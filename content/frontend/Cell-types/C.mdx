@@ -19,6 +19,79 @@ void setup(void) {
 
 The cell displays `Hello World` followed by the worker's process ID. Each notebook has one active C worker. Successfully evaluating another C cell starts a fresh worker, so keep functions that share state in the same cell. Global and static variables retain their values between calls until the worker is replaced.
 
+## Send an event to Wolfram Language
+
+Use `wxf_raise("SomeEventId")` to notify the kernel from `setup`, `loop`, or a C callback. For example, evaluate this Wolfram Language cell first to register a handler for a worker's startup event.
+
+```wolfram
+EventHandler["worker-ready", Print];
+```
+
+Then evaluate the C cell.
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.c
+void setup(void) {
+    delay(1000);
+    wxf_raise("worker-ready");
+    delay(1000);
+    wxf_raise("worker-ready");
+}
+`}</wljs-editor></WLJSWrapper>
+
+See [Events](../Misc/Events) for more about handlers.
+
+
+## Run code between commands
+
+Define `void loop(void)` (or `void loop()`) to run code whenever the worker is idle. For example, a graphics worker can draw one frame per call. After `setup`, the worker checks for incoming commands before each call to `loop` and resumes the loop after handling a command. Omitting `loop` keeps the worker in a blocking wait while idle.
+
+If one iteration takes a long time, check `wxf_pending()` between units of work. When it returns a nonzero value, return from `loop` so the runtime can read the command or handle a disconnect. The check leaves the command queued.
+
+### Pause the worker with `delay`
+
+Call `delay(milliseconds)` from `setup`, `loop`, or a C callback on macOS, Linux, and Windows. It takes an unsigned whole number of milliseconds. For example, this worker sleeps for a quarter of a second between ticks.
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.c
+void loop(void) {
+    wxf_raise("tick");
+    delay(250);
+}
+`}</wljs-editor></WLJSWrapper>
+
+Commands arriving during the pause stay queued until the worker returns from `loop`. Use a shorter delay when the worker needs to respond more quickly.
+
+## Link a native library
+
+Use `#pragma link "path/to/library"` once per library in a C cell or an included header. Relative paths start at the kernel's working directory (`Directory[]`). WLJS replaces the literal `{SystemID}` with the value of `$SystemID`, so one cell can select a different binary on each platform.
+
+For example, place Raylib's `raylib.h` in the working directory and its library files under `libraries/<platform>/`. On an Apple silicon Mac the cell below looks for `libraries/MacOSX-ARM64/libraylib.dylib`. It calls Raylib to convert black to its hexadecimal RGBA value and prints `000000FF`.
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.c
+#pragma link "libraries/{SystemID}/raylib"
+#include "raylib.h"
+#include <stdio.h>
+
+void setup(void) {
+    printf("%08X\\n", (unsigned int)ColorToInt(BLACK));
+}
+`}</wljs-editor></WLJSWrapper>
+
+Give the full filename to select a specific library, such as `libraylib.so.620`. With an extensionless name like `raylib`, WLJS first checks for that exact file, then tries the suffixes below in order. For each suffix it tries the name as written, then with a `lib` prefix if needed.
+
+| Platform | Suffixes in search order |
+| --- | --- |
+| macOS | `.dylib`, `.a` |
+| Linux | `.so`, `.a` |
+| Windows | `.lib`, `.dll.a`, `.a` |
+
+On macOS and Linux, WLJS adds each linked library's directory to the worker's runtime search path. Reevaluate the cell if you move the libraries. On Windows, link the DLL's import library and make the DLL available to the worker, for example by placing its directory on `PATH` before starting WLJS.
+
 ## Pass an integer from Wolfram Language to C
 
 Evaluate the following C cell to define `plusOne`. WLJS supplies `main` and the Wolfram Exchange Format (WXF) declarations. The callback checks that it received one argument, reads a signed integer with `wxf_next_int`, and returns the incremented value with `wxf_int`.
@@ -47,6 +120,43 @@ CEvaluate[plusOne[plusOne[144]]]
 ```
 
 `CEvaluate` sends the expression to the worker. In the nested call, the outer callback reads its argument, which runs the inner `plusOne` and supplies `145`. Only the final result, `146`, returns to Wolfram Language.
+
+## Return an integer, a string, or a list from C
+
+A C callback returns a `WxfValue`. Use `wxf_int` for a signed 64-bit integer and `wxf_string` for a NUL-terminated UTF-8 string. To return a list of two integers, fill a two-element buffer and pass it to `wxf_make_array`.
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.c
+#include <stdlib.h>
+
+static WxfValue answer(WxfArgs *args, uint32_t argc) {
+    if (argc != 0) abort();
+    return wxf_int(42);
+}
+
+static WxfValue greeting(WxfArgs *args, uint32_t argc) {
+    if (argc != 0) abort();
+    return wxf_string("Hello from C");
+}
+
+static WxfValue point(WxfArgs *args, uint32_t argc) {
+    if (argc != 2) abort();
+    int64_t *xy = wxf_alloc(args, 2 * sizeof(*xy));
+    xy[0] = wxf_next_int(args);
+    xy[1] = wxf_next_int(args);
+    uint32_t dims[] = {2};
+    return wxf_make_array(args, WXF_I64, xy, 1, dims);
+}
+`}</wljs-editor></WLJSWrapper>
+
+```wolfram
+CEvaluate[answer[]]       (* 42 *)
+CEvaluate[greeting[]]     (* "Hello from C" *)
+CEvaluate[point[3, -5]]   (* {3, -5} *)
+```
+
+In `point`, the rank `1` and dimension `{2}` describe a vector of length two. The constructor copies the dimensions and borrows the elements. Allocating `xy` with `wxf_alloc` keeps those elements available after the callback returns. The string literal in `greeting` already has that lifetime. For a string you build at runtime, allocate its bytes and terminating NUL with `wxf_alloc` before returning `wxf_string(buffer)`.
 
 ## Transform a packed array
 
