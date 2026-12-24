@@ -80,6 +80,20 @@ If you do not use those online features, the application can run fully offline a
 </Accordion>
 </Accordions>
 
+## Optional Zig toolchain for C cells
+
+[C cells](./Cell-types/C) need a C11-compatible compiler. If a C cell already compiles, you can keep using your existing compiler. WLJS tries `zig cc` on the kernel’s `PATH` first, then the Zig installed by the WLJS toolchain, then bundled Zig and other compatible compilers such as GCC or Clang.
+
+If a cell reports **C compiler not found**, select **Install C toolchain** to open [WLJS Releases](https://github.com/WLJSTeam/wljs-notebook/releases). Look for **WLJS C toolchain** and choose the file matching the kernel’s `$SystemID`, shown in the cell. For a remote notebook, install it on the machine running the kernel.
+
+| Kernel `$SystemID` | Installation |
+| --- | --- |
+| `Windows-x86-64` | Run the toolchain `.exe` as your normal user. |
+| `MacOSX-ARM64` or `MacOSX-x86-64` | Open the toolchain `.pkg` for Apple Silicon or Intel, respectively. |
+| `Linux-ARM64` or `Linux-x86-64` | From the download directory, run `sudo sh ./FILENAME.run`, replacing `FILENAME.run` with the downloaded filename. |
+
+Run the C cell again after installation. WLJS finds the toolchain automatically. If a toolchain installer is unavailable, you can also [install Zig directly](https://ziglang.org/learn/getting-started/) and restart WLJS after adding Zig to the kernel’s `PATH`.
+
 ## Alternative backends
 
 WLJS Notebook 3.3.0 improves support for **Symja (Symjascript/Matheclipse)** as an open-source alternative to Wolfram Engine. The supported functionality includes most `Plot*` and `Image*` functions, symbolic and numeric computation such as `D` and `Integrate`, and `Manipulate`, `Animate`, and `Refresh`.

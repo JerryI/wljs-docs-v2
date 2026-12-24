@@ -5,7 +5,9 @@ description: Compile C functions in a notebook cell and call them from Wolfram L
 
 ## Start a worker
 
-C cells require a C11-compatible compiler such as Zig. Put `.c` on the first line of an input cell and evaluate it. WLJS compiles the cell, starts a worker process, and calls the optional `setup` function once at startup.
+C cells require a C11-compatible compiler on the machine running the kernel. If the example below reports **C compiler not found**, follow the [Zig toolchain setup instructions](../setup#optional-zig-toolchain-for-c-cells) and run the cell again.
+
+Put `.c` on the first line of an input cell and evaluate it. WLJS compiles the cell, starts a worker process, and calls the optional `setup` function once at startup.
 
 <WLJSWrapper>
 <div className="code-input"/>
