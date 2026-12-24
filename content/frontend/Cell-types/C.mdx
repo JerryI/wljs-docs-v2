@@ -90,7 +90,7 @@ Give the full filename to select a specific library, such as `libraylib.so.620`.
 | Linux | `.so`, `.a` |
 | Windows | `.lib`, `.dll.a`, `.a`, `.dll` |
 
-On macOS and Linux, WLJS adds each linked library's directory to the worker's runtime search path. Reevaluate the cell if you move the libraries. On Windows, Zig can link a DLL directly when no import library or archive is found. Put the DLL's directory on `PATH` before starting WLJS so the worker can load it during binding discovery and execution.
+On macOS and Linux, WLJS adds each linked library's directory to the worker's runtime search path. Reevaluate the cell if you move the libraries. On Windows, Zig can link a DLL directly when no import library or archive is found. WXFC adds the linked directories to the worker’s `PATH` during binding discovery and execution. Put any additional DLLs the library requires in those directories or on the inherited `PATH`.
 
 ## Pass an integer from Wolfram Language to C
 
