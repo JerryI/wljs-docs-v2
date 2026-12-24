@@ -19,7 +19,15 @@ greet("Jill")
 
 The cell prints `Hello Jack` and `Hello Jill` on separate lines. Each notebook has its own Python session. Functions, variables, and imports remain available in later `.py` cells in that notebook.
 
-It is out of the question, you can use your favorite plotting tools too as usual. `display` feature is supported too:
+It is out of the question, you can use your favorite plotting tools too as usual. You might need to install `matplotlib` first:
+
+<WLJSWrapper>
+<div className="code-input"/>
+<wljs-editor type="Input" display="codemirror">{`.sh
+python -m pip install matplotlib
+`}</wljs-editor></WLJSWrapper>
+
+then `display` feature works as usual
 
 <WLJSWrapper>
 <div className="code-input"/>

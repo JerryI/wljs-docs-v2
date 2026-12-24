@@ -281,6 +281,13 @@ If you don't want to escape Markdown commands in your LaTeX code, please, consid
 ### Backslashes
 To have full compatibility with Markdown syntax you have to escape all backslashes. For example, write `\\alpha` instead of `\alpha`.
 
+To display literal curly braces around a fraction, double the backslash before each visible brace. The braces that group the numerator and denominator use ordinary LaTeX syntax.
+
+```markdown
+.md
+$\\{\\frac{a}{b}\\}$
+```
+
 ### Trailing underscores
 To avoid misinterpretation for `__` markdown command, you need to escape such cases. For example, instead of __this__
 

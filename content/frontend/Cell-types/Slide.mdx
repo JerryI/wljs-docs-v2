@@ -667,9 +667,14 @@ $$ <!-- .element: class="fragment" data-eq-speed="0.3" -->
 
 For full compatibility with Markdown syntax, escape all backslashes in LaTeX commands. Write `\\alpha` instead of `\alpha`.
 
-<Callout>
-See [Markdown cells](./Markdown) for more information
-</Callout>
+To display literal curly braces, type `\\{` and `\\}` in the slide source. Leave ordinary LaTeX grouping braces unchanged, as in the subscript `_{k=0}` below.
+
+```markdown
+.slide
+$\\{F_n(z)\\}_{k=0}^n$
+```
+
+If Markdown interprets a subscript underscore as emphasis, type `\_` so KaTeX receives `_`. See [Trailing underscores in Markdown cells](./Markdown#trailing-underscores).
 
 
 ## Freeform layout & drawings

@@ -369,6 +369,12 @@ Press <kbd>Esc</kbd>, type the first letter, and choose a symbol from the comple
 
 Yes. Use LaTeX equations in a [Markdown cell](./Cell-types/Markdown#latex), use `TeXView` inside Wolfram Language output, or start a dedicated LaTeX cell with `.latex`. See [LaTeX cells](./Cell-types/Misc#latex).
 
+### Why are curly brackets missing from LaTeX equations in Markdown cells or on slides?
+
+Both `.md` and `.slide` cells process Markdown before KaTeX, so Markdown can consume the backslash in `\{` or `\}`. To display `{x}`, type `$\\{x\\}$` in either cell type.
+
+If Markdown turns subscript underscores into italics, escape the affected `_` as `\_`. See the examples for [Markdown cells](./Cell-types/Markdown#backslashes) and [slide cells](./Cell-types/Slide#backslashes).
+
 ### Why are labels, legends, or insets missing after `Rasterize` or PDF export?
 
 Labels, legends, insets, and other frontend elements may render asynchronously. If `Rasterize` or PDF `Export` captures the expression before every element is ready, increase the capture delay with `"ExposureTime"`:
